@@ -10,9 +10,9 @@ type CardProps = { title: string; text: string; soon?: string; span: string; del
 
 function Card({ title, text, soon, span, delay, children }: CardProps) {
   return (
-    <li className={span}>
-      <Reveal delay={delay} className="h-full">
-        <article className="l-card flex h-full flex-col gap-5 p-6">
+    <li className={`${span} min-w-0`}>
+      <Reveal delay={delay} className="h-full min-w-0">
+        <article className="l-card flex h-full min-w-0 flex-col gap-5 p-6">
           {children}
           <div>
             <div className="flex items-center gap-2.5">
@@ -36,7 +36,7 @@ export function Features() {
         <p className="l-eyebrow">{t('eyebrow')}</p>
         <h2 className="mt-4 max-w-2xl text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.035em]">{t('title')}</h2>
       </Reveal>
-      <ul className="mt-14 grid gap-5 md:grid-cols-6">
+      <ul className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-6">
         <Card span="md:col-span-4" delay={0} title={t('mood.title')} text={t('mood.text')}><MoodVisual /></Card>
         <Card span="md:col-span-2" delay={0.08} title={t('countries.title')} text={t('countries.text')} soon={t('soon')}><CountriesVisual /></Card>
         <Card span="md:col-span-3" delay={0} title={t('time.title')} text={t('time.text')}><TimeVisual /></Card>

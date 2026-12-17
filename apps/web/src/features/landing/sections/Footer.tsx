@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer className="mx-auto w-full max-w-7xl border-t border-[var(--h-line)] px-6 py-10 md:px-10">
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col items-start gap-3">
           <MelodayzMusic />
           <p className="hero-muted max-w-xs text-sm">{t('tagline')}</p>
         </div>
