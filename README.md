@@ -1,86 +1,67 @@
-# MelodayzMusic - Version Web Application
+<p align="center">
+  <img src="/icon.svg" alt="Melodayz logo" width="72" height="72" />
+</p>
 
-MelodayzMusic is a web application designed to provide an engaging and seamless music experience for users.
+<h1 align="center">MelodayzMusic</h1>
+
+Free, legal music streaming for everyone. Independent artists from all countries (Creative Commons, via Jamendo), picked for your mood, the time of day and your country.
+
+> Status: work in progress. The web app (landing and app shell) is being redesigned; the API is being rebuilt.
 
 ## Features
 
-- Stream and discover music.
-- Create and manage playlists.
-- User-friendly interface.
-- Responsive design for all devices.
-- Challenge mode for music enthusiasts.
-- API independent backend for flexibility.
-- Built with modern technologies like Bun, React, and Node.js.
-- Supports both frontend and backend development.
-- Uses Bun for dependency management.
+- Landing in French and English, with a live mood demo.
+- Catalog from independent artists. The license of each track is always shown in the player.
+- Planned: mood slider, playlists by time of day, browse by country and language, playlists, likes and history, listening together, artist uploads.
 
-## Installation
+## Project structure
 
-1. Clone the repository:
+```
+web/   Next.js web app (App Router)
+api/   NestJS server (coming next)
+```
+
+## Stack
+
+- Web: Next.js 16, React 19, Tailwind CSS 4, TypeScript, shadcn/ui, motion, next-intl, Bun.
+- API: NestJS, Prisma, PostgreSQL.
+- Auth (planned): Supabase Auth (Google, email). Right now the app guard is bypassed for UI work, see `CHANGELOG.md`.
+- Music source: Jamendo through a `MusicProvider` adapter.
+
+## Getting started
 
 ```bash
 git clone https://github.com/bossnare/melodayzmusic.git
-
-```
-
-1. Navigate to the project directory
-
-```bash
-cd apps/client
-cd apps/server
-```
-
-1. Install dependencies
-
-```bash
+cd melodayzmusic/web
 bun install
-```
-
-## Usage
-
-Start the development server:
-
-```bash
 bun --bun run dev
 ```
 
-Open your browser and navigate to `http://localhost:3000`.
+Open `http://localhost:3000`. Copy your own `.env` files (they are not committed).
+
+## Design principles
+
+- Dark-first, monochrome, brand color `#4169E1` in the theme tokens, Plus Jakarta Sans.
+- The "hum": a calm, continuous motion (flowing waves, soft floating, tiny vibrato, ripple on press) present across the whole product. Respect `prefers-reduced-motion`.
+- Mobile behaves like a native app: no hover on touch, pressed states instead.
+- Standard shadcn components only; avoid `!` overrides.
+
+## Architecture
+
+Modular monolith, pragmatic clean architecture (skipped for simple features), feature-based vertical slices (`web/src/features/<name>`).
+
+## Music and licenses
+
+Tracks come from artists who publish under Creative Commons. Do not add copyrighted audio to the repository. The Jamendo API is free for non-commercial use; commercial use needs an agreement with Jamendo.
 
 ## Contributing
 
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-
-2. Create a new branch:
-
-```bash
-git checkout -b feature-name
-```
-
-3.Commit your changes:
-
-```bash
-git commit -m "Add feature-name"
-```
-
-4.Push to the branch:
-
-```bash
-git push origin feature-name
-```
-
-5.Open a pull request:
+Open an issue or a pull request. Describe user-visible changes in `CHANGELOG.md`.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 ## Contact
 
-For any inquiries, please contact [razafimangagervaischristo@gmail.com].
-
-**GodMode peach Bye**
-OK
-
-everyday is a good day, don't forget to smile and be happy.
+razafimangagervaischristo@gmail.com
