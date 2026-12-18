@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./apps/web/icon.svg" alt="Melodayz logo" width="72" height="72" />
+  <img src="./apps/web/public/icon.svg" alt="Melodayz logo" width="72" height="72" />
 </p>
 
 <h1 align="center">MelodayzMusic</h1>
