@@ -90,6 +90,59 @@
     },
     "locale": {
       "label": "Langue"
+    },
+    "demo": {
+      "eyebrow": "Démo",
+      "title": "Essayez le curseur d’humeur.",
+      "text": "Déplacez le curseur, choisissez un pays : la sélection s’adapte en douceur.",
+      "mood": "Humeur",
+      "steps": [
+        "Calme",
+        "Équilibré",
+        "Énergique"
+      ],
+      "country": "Pays",
+      "all": "Tous",
+      "selection": "Sélection",
+      "preview": "Aperçu"
+    },
+    "legal": {
+      "eyebrow": "Gratuit et légal",
+      "words": [
+        "Gratuit.",
+        "Légal.",
+        "Transparent."
+      ],
+      "items": [
+        {
+          "title": "Aucun abonnement",
+          "text": "Écoutez sans payer. Créez votre compte et la musique est là."
+        },
+        {
+          "title": "Licence indiquée pour chaque titre",
+          "text": "Chaque morceau est publié par son artiste sous licence Creative Commons, et la licence s’affiche dans le lecteur."
+        },
+        {
+          "title": "Artistes toujours crédités",
+          "text": "Le nom de l’artiste accompagne chaque titre que vous écoutez."
+        }
+      ],
+      "cardTitle": "Licences Creative Commons",
+      "licenses": [
+        {
+          "tag": "CC BY",
+          "name": "Attribution"
+        },
+        {
+          "tag": "CC BY-SA",
+          "name": "Partage dans les mêmes conditions"
+        },
+        {
+          "tag": "CC BY-NC",
+          "name": "Pas d’usage commercial"
+        }
+      ],
+      "note": "La licence est toujours affichée dans le lecteur."
     }
   }
 }

@@ -24,7 +24,7 @@ const SidebarContentDesktop = () => {
       <figure className="flex w-full gap-2 mt-4 mb-3">
         <figcaption
           onClick={handleClickTab}
-          className="flex gap-3 cursor-pointer grow active:bg-muted/80 lg:hover:bg-muted/50 w-[85%]"
+          className="flex w-[85%] cursor-pointer gap-3 rounded-xl p-1.5 transition-colors grow active:bg-foreground/10 lg:hover:bg-foreground/5"
         >
           <div className="relative">
             <Avatar
@@ -69,7 +69,7 @@ const SidebarContentDesktop = () => {
         </MotionButton>
       </figure>
       <Separator />
-      <ul className="flex flex-col w-full p-1 mt-3 rounded-md bg-background/90 dark:bg-card/50">
+      <ul className="mt-4 flex w-full flex-col gap-1">
         {navLabels.map((tab) => (
           <li key={tab.id}>
             {tab.label === 'Moi' || tab.label === 'create' ? null : (

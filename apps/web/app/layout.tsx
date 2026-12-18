@@ -7,6 +7,7 @@ import { getLocale } from 'next-intl/server';
 import { RippleRoot } from '@/components/ripple/RippleRoot';
 import { Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import '@/styles/hum.css';
 import { ThemeProvider } from '@/components/themes/theme-provider';
 import { Toaster } from '@/components/ui/sonner';
 import { PlayerProvider } from '@/context/playerContext';

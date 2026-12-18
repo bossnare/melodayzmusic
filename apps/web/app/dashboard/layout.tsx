@@ -2,6 +2,7 @@
 
 import { useSong } from '@/api/song.api';
 import { useUser } from '@/api/user.api';
+import { AUTH_BYPASS } from '@/lib/auth/bypass';
 import AuthGuard from '@/components/auth/AuthGuard';
 import { OtpOverlay } from '@/components/auth/OtpOverlay';
 import { MotionButtonLeft } from '@/components/motions/motionButton';
@@ -15,6 +16,7 @@ import {
 import { Sheet, SheetTrigger } from '@/components/ui/sheet';
 import { usePlayer } from '@/context/playerContext';
 import { useSearch } from '@/context/searchContext';
+import { HumWaves } from '@/components/hum/HumWaves';
 import { useMap } from '@/hooks/use-map';
 import { fetcher } from '@/lib/fetcher';
 import { cn } from '@/lib/utils';
@@ -57,6 +59,7 @@ export default function DashboardLayout({
   };
 
   useEffect(() => {
+    if (AUTH_BYPASS) return;
     const handleCheckAccount = async () => {
       try {
         const data = await fetcher('/auth/me/verify');
@@ -71,6 +74,7 @@ export default function DashboardLayout({
   }, []);
 
   useEffect(() => {
+    if (AUTH_BYPASS) return;
     const ignored = sessionStorage.getItem('ignore_otp') === 'true';
     if (ignored) {
       setOpen(false);
@@ -86,8 +90,9 @@ export default function DashboardLayout({
       <div className="flex justify-center">
         <Sheet>
           {/* real wrapper */}
-          <div className="flex-1 overflow-hidden transition-all duration-200 ease-in-out h-dvh lg:ml-64 will-change-transform">
-            <header className="sticky inset-x-0 top-0 z-5 bg-background">
+          <div className="relative isolate flex-1 overflow-hidden transition-all duration-200 ease-in-out h-dvh lg:ml-64 will-change-transform">
+            <HumWaves className="top-1/3 h-56" />
+            <header className="sticky inset-x-0 top-0 z-5 bg-background/80 backdrop-blur-xl">
               <div className="w-full px-2 py-2 border-b sm:px-4 border-border lg:border-0">
                 <NavBar />
               </div>
@@ -114,7 +119,7 @@ export default function DashboardLayout({
                 <main
                   className={cn(
                     !isAtProfil && 'pt-10',
-                    'px-4 pb-120 sm:px-6 rounded-[6px] bg-linear-to-b from-background to-muted/50 dark:from-background dark:to-background/50 mt-[1.5px]'
+                    'px-4 pb-120 sm:px-6'
                   )}
                 >
                   {children}
@@ -134,8 +139,7 @@ export default function DashboardLayout({
 
         {isOpenSearch ? null : <MiniPlayerMobile />}
         <nav
-          style={{ boxShadow: '0 -8px 8px -5px rgba(0, 0, 0, 0.06)' }}
-          className="fixed inset-x-0 bottom-0 z-10 h-16 px-2 border-t lg:shadow-lg lg:px-4 border-border lg:h-25 bg-nav/90 dark:bg-nav/90 dark:lg:bg-nav/98 lg:backdrop-blur-xs lg:bg-nav backrop-blur-sm"
+          className="fixed inset-x-0 bottom-0 z-10 h-16 border-t border-border bg-nav/75 px-2 backdrop-blur-2xl lg:h-25 lg:px-4"
         >
           {isOpenSearch ? null : <NavBottom />}
           <MiniPlayer />

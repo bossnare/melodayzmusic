@@ -7,7 +7,7 @@ import { MotionConfig, motion, type Variants } from 'motion/react';
 import { MelodayzMusic } from '@/components/branding/logo';
 import { Button } from '@/components/ui/button';
 import { LocaleSwitcher } from '@/components/i18n/LocaleSwitcher';
-import { HumWaves } from '../shared/HumWaves';
+import { HumWaves } from '@/components/hum/HumWaves';
 import { Showcase } from './Showcase';
 import { TRACKS } from './tracks';
 import { useShowcase } from './use-showcase';
@@ -44,8 +44,8 @@ export function Hero({ onStart, isPending = false }: HeroProps) {
         <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 md:px-10">
           <MelodayzMusic />
           <div className="flex items-center gap-3">
-            <LocaleSwitcher />
-            <Link href="/auth/login" className="hero-ghost rounded-full px-5 py-2 text-sm font-semibold">
+            <LocaleSwitcher className="hidden md:inline-flex" />
+            <Link href="/auth/login" className="hero-ghost rounded-full px-4 py-1.5 text-sm font-semibold md:px-5 md:py-2">
               {t('login')}
             </Link>
           </div>
