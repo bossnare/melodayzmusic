@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { HumWaves } from '../shared/HumWaves';
+import { HumWaves } from '@/components/hum/HumWaves';
 import { Reveal } from '../shared/Reveal';
 import { CountriesVisual, MoodVisual, ShareVisual, TimeVisual } from './visuals';
 

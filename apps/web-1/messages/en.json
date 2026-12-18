@@ -1,0 +1,95 @@
+{
+  "Landing": {
+    "hero": {
+      "login": "Sign in",
+      "badge": "Free · Legal · Creative Commons music",
+      "titleLead": "Listen to music",
+      "titleDim": "that feels like you.",
+      "lead": "Independent artists from around the world, picked for your mood and the time of day. Free, and always legal.",
+      "start": "Start listening",
+      "discover": "Explore features",
+      "chips": [
+        "Mood slider",
+        "Browse by country",
+        "Playlists by time of day",
+        "Listen together"
+      ],
+      "credit": "Tracks provided by Jamendo · Creative Commons license shown for every track"
+    },
+    "player": {
+      "artist": "Independent artist",
+      "next": "Up next",
+      "prev": "Previous",
+      "nextTrack": "Next",
+      "play": "Play",
+      "pause": "Pause",
+      "countries": {
+        "brazil": "Brazil",
+        "japan": "Japan",
+        "france": "France",
+        "kenya": "Kenya"
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Built to discover, not just to play.",
+      "soon": "Soon",
+      "mood": {
+        "title": "The mood slider",
+        "text": "From calm to energetic in one gesture. The selection adapts smoothly.",
+        "labels": [
+          "Calm",
+          "Balanced",
+          "Energetic"
+        ]
+      },
+      "countries": {
+        "title": "Browse by country",
+        "text": "Explore music by country and language.",
+        "list": [
+          "Brazil",
+          "Japan",
+          "France",
+          "Kenya",
+          "Iceland",
+          "Mexico",
+          "India",
+          "Norway",
+          "Morocco",
+          "Canada",
+          "South Korea",
+          "Australia"
+        ]
+      },
+      "time": {
+        "title": "The right sound at the right time",
+        "text": "Morning, afternoon, evening: the selection follows your day.",
+        "slots": [
+          "Morning",
+          "Afternoon",
+          "Evening"
+        ]
+      },
+      "share": {
+        "title": "Together, in rhythm",
+        "text": "Listen to the same track, at the same moment, as a friend."
+      }
+    },
+    "cta": {
+      "title": "Ready to listen?",
+      "text": "Create your free account and let the music come to you.",
+      "start": "Start listening",
+      "login": "I already have an account"
+    },
+    "footer": {
+      "tagline": "Music from around the world, that feels like you.",
+      "nav": "Legal information",
+      "terms": "Terms of use",
+      "privacy": "Privacy",
+      "credit": "Tracks provided by Jamendo"
+    },
+    "locale": {
+      "label": "Language"
+    }
+  }
+}

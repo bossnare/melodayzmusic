@@ -1,5 +1,6 @@
 'use client';
 
+import { AUTH_BYPASS } from '@/lib/auth/bypass';
 import { isValidToken } from '@/lib/auth/isValidToken';
 import { type BaseProps } from '@/types/base.interface';
 import { useRouter } from 'next/navigation';
@@ -15,6 +16,7 @@ export default function AuthGuard({
   const router = useRouter();
 
   useEffect(() => {
+    if (AUTH_BYPASS) return;
     const token = localStorage.getItem('access_token');
     const isAuth = !!token && isValidToken(token);
 
@@ -22,6 +24,8 @@ export default function AuthGuard({
     else if (!requireAuth && isAuth) router.replace('/dashboard');
     else setIsLoading(false);
   }, [redirectTo, requireAuth, router]);
+
+  if (AUTH_BYPASS) return <>{children}</>;
 
   if (isLoading)
     return (

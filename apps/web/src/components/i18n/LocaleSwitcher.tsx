@@ -13,7 +13,7 @@ export function LocaleSwitcher({ className = '' }: { className?: string }) {
   const [pending, start] = useTransition();
 
   return (
-    <div role="group" aria-label={t('label')} className={`hero-ghost inline-flex rounded-full p-0.5 text-xs font-semibold ${className}`}>
+    <div role="group" aria-label={t('label')} className={`hero-ghost rounded-full p-0.5 text-xs font-semibold ${className}`}>
       {LOCALES.map((l) => (
         <button
           key={l}

@@ -4,7 +4,7 @@ import { Loader2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { HumWaves } from '../shared/HumWaves';
+import { HumWaves } from '@/components/hum/HumWaves';
 import { Reveal } from '../shared/Reveal';
 
 type FinalCtaProps = { onStart: () => void; isPending?: boolean };

@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { LocaleSwitcher } from '@/components/i18n/LocaleSwitcher';
 import { MelodayzMusic } from '@/components/branding/logo';
 
 const LINKS = [
@@ -17,6 +18,7 @@ export function Footer() {
         <div className="flex flex-col items-start gap-3">
           <MelodayzMusic />
           <p className="hero-muted max-w-xs text-sm">{t('tagline')}</p>
+          <LocaleSwitcher className="inline-flex md:hidden" />
         </div>
         <nav aria-label={t('nav')}>
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">

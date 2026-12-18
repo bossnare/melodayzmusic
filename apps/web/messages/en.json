@@ -90,6 +90,59 @@
     },
     "locale": {
       "label": "Language"
+    },
+    "demo": {
+      "eyebrow": "Demo",
+      "title": "Try the mood slider.",
+      "text": "Move the slider, pick a country: the selection adapts smoothly.",
+      "mood": "Mood",
+      "steps": [
+        "Calm",
+        "Balanced",
+        "Energetic"
+      ],
+      "country": "Country",
+      "all": "All",
+      "selection": "Selection",
+      "preview": "Preview"
+    },
+    "legal": {
+      "eyebrow": "Free and legal",
+      "words": [
+        "Free.",
+        "Legal.",
+        "Transparent."
+      ],
+      "items": [
+        {
+          "title": "No subscription",
+          "text": "Listen without paying. Create your account and the music is there."
+        },
+        {
+          "title": "License shown for every track",
+          "text": "Each track is published by its artist under a Creative Commons license, and the license is shown in the player."
+        },
+        {
+          "title": "Artists always credited",
+          "text": "The artist’s name goes with every track you listen to."
+        }
+      ],
+      "cardTitle": "Creative Commons licenses",
+      "licenses": [
+        {
+          "tag": "CC BY",
+          "name": "Attribution"
+        },
+        {
+          "tag": "CC BY-SA",
+          "name": "Share alike"
+        },
+        {
+          "tag": "CC BY-NC",
+          "name": "No commercial use"
+        }
+      ],
+      "note": "The license is always shown in the player."
     }
   }
 }
