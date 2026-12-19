@@ -73,7 +73,7 @@ export function Showcase({ tracks, active, playing, progress, onSelect, onToggle
               <p className="truncate text-xl font-bold tracking-tight">{t.title}</p>
               <p className="hero-muted truncate text-sm">{L('artist')} · {L(`countries.${t.country}`)}</p>
             </div>
-            <span className="pm-license rounded-full px-2.5 py-1 text-[11px] font-semibold">{t.license}</span>
+            <span className="pm-license rounded-xs px-2 py-1 text-[11px] font-semibold">{t.license}</span>
           </div>
 
           <div className="pm-track h-1.5 overflow-hidden rounded-full">
@@ -93,8 +93,8 @@ export function Showcase({ tracks, active, playing, progress, onSelect, onToggle
             <ul className="flex flex-col">
               {queue.map((i) => (
                 <motion.li layout key={tracks[i].id} transition={spring}>
-                  <button onClick={() => onSelect(i)} className="pm-row flex w-full items-center gap-3 rounded-xl p-1.5 text-left">
-                    <span className="size-9 shrink-0 rounded-lg" style={{ background: cover(tracks[i]) }} />
+                  <button onClick={() => onSelect(i)} className="pm-row flex w-full items-center gap-3 rounded-md p-1.5 text-left">
+                    <span className="size-9 shrink-0 rounded-sm" style={{ background: cover(tracks[i]) }} />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold">{tracks[i].title}</span>
                       <span className="hero-muted block truncate text-xs">{L('artist')} · {L(`countries.${tracks[i].country}`)}</span>

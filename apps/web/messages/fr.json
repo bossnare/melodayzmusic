@@ -14,7 +14,26 @@
         "Playlists selon l’heure",
         "Écoute partagée"
       ],
-      "credit": "Titres proposés par Jamendo · licence Creative Commons indiquée pour chaque morceau"
+      "credit": "Titres proposés par Jamendo · licence Creative Commons indiquée pour chaque morceau",
+      "now": {
+        "label": "En ce moment",
+        "morning": {
+          "name": "Matin",
+          "mood": "Doux"
+        },
+        "afternoon": {
+          "name": "Après-midi",
+          "mood": "Énergique"
+        },
+        "evening": {
+          "name": "Soir",
+          "mood": "Calme"
+        },
+        "night": {
+          "name": "Nuit",
+          "mood": "Profond"
+        }
+      }
     },
     "player": {
       "artist": "Artiste indépendant",

@@ -31,11 +31,11 @@
 
 /* Showcase */
 .hero-glass {
-  background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.12); border-radius: 28px;
+  background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.12); border-radius: var(--r-lg);
   backdrop-filter: blur(40px) saturate(1.5);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 30px 80px -30px rgb(0 0 0 / 0.8);
 }
-.pm-cover { border-radius: 24px; box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8); overflow: hidden; }
+.pm-cover { border-radius: var(--r-md); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.8); overflow: hidden; }
 .pm-cover::after {
   content: ''; position: absolute; inset: 0;
   background: repeating-radial-gradient(circle at 50% 50%, transparent 0 14px, rgb(255 255 255 / 0.06) 14px 15px),
