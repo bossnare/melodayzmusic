@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { isValidToken } from '@/lib/auth/isValidToken';
-import type { BaseProps } from '@/types/base.interface';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import WaveLoader from '../motions/WaveLoader';
+import { isValidToken } from "@/lib/auth/isValidToken";
+import type { BaseProps } from "@/types/base.interface";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import WaveLoader from "../motions/WaveLoader";
 
 export default function AuthGuardLanding({ children }: BaseProps) {
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem('access_token');
+    const token = localStorage.getItem("access_token");
     const isAuth = token && isValidToken(token);
 
     if (isAuth) {
-      router.replace('/dashboard');
+      router.replace("/dashboard");
       return;
     }
 

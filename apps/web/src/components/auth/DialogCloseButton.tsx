@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -7,9 +7,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { motion } from 'motion/react';
-import { MessageCircleWarning } from 'lucide-react';
+} from "@/components/ui/dialog";
+import { motion } from "motion/react";
+import { MessageCircleWarning } from "lucide-react";
 
 export function DialogCloseButton({
   title,
@@ -30,11 +30,11 @@ export function DialogCloseButton({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <motion.div
-          key={'login-dialog'}
+          key={"login-dialog"}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -20, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 500, damping: 50 }}
+          transition={{ type: "spring", stiffness: 500, damping: 50 }}
           className="space-y-4"
         >
           <DialogHeader>

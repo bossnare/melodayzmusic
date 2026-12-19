@@ -1,17 +1,17 @@
-import withPWAInit from '@ducanh2912/next-pwa';
-import createNextIntlPlugin from 'next-intl/plugin';
-import type { NextConfig } from 'next';
+import withPWAInit from "@ducanh2912/next-pwa";
+import createNextIntlPlugin from "next-intl/plugin";
+import type { NextConfig } from "next";
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 // PWA config
 const withPWA = withPWAInit({
-  dest: 'public',
+  dest: "public",
   register: true,
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline: true,
-  disable: process.env.NODE_ENV === 'development',
+  disable: process.env.NODE_ENV === "development",
   workboxOptions: {
     disableDevLogs: true,
     maximumFileSizeToCacheInBytes: 50 * 1024 * 1024, // 50MB hoan'ny file
@@ -32,11 +32,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: '/api/v1/song/:path*',
+        source: "/api/v1/song/:path*",
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { AlertEmpty } from '@/components/alert/alert';
+import { AlertEmpty } from "@/components/alert/alert";
 
 export default function SearchPage() {
   return (

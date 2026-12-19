@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useUser } from '@/api/user.api';
-import { UserBadge } from '@/components/micro-ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useUser } from "@/api/user.api";
+import { UserBadge } from "@/components/micro-ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProfilePage() {
   const { data: user, isPending } = useUser();
@@ -34,10 +34,10 @@ export default function ProfilePage() {
           ) : (
             <>
               <h3 className="text-lg font-bold capitalize font-montserrat lg:text-2xl">
-                {user?.pseudo || 'Utilisateur(e)'}
+                {user?.pseudo || "Utilisateur(e)"}
               </h3>
               <p className="text-base text-muted-foreground lg:text-lg">
-                @{user?.username || 'utilisateur'}
+                @{user?.username || "utilisateur"}
               </p>
             </>
           )}

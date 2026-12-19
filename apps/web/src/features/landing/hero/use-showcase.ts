@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { animate, useMotionValue, useReducedMotion } from 'motion/react';
-import { useCallback, useEffect, useState } from 'react';
-import { TRACKS, TRACK_SECONDS } from './tracks';
+import { animate, useMotionValue, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+import { TRACKS, TRACK_SECONDS } from "./tracks";
 
 export function useShowcase() {
   const reduce = useReducedMotion();
@@ -26,11 +26,19 @@ export function useShowcase() {
     if (!playing || reduce) return;
     const controls = animate(progress, 1, {
       duration: TRACK_SECONDS * (1 - progress.get()),
-      ease: 'linear',
+      ease: "linear",
       onComplete: next,
     });
     return () => controls.stop();
   }, [active, playing, reduce, progress, next]);
 
-  return { active, playing, progress, select, next, prev, toggle: () => setPlaying((p) => !p) };
+  return {
+    active,
+    playing,
+    progress,
+    select,
+    next,
+    prev,
+    toggle: () => setPlaying((p) => !p),
+  };
 }

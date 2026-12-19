@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import AudioWave from '@/components/motions/AudioWave';
-import { MotionButton } from '@/components/motions/motionButton';
-import { Drawer, DrawerTrigger } from '@/components/ui/drawer';
-import { usePlayer } from '@/context/playerContext';
-import { useToggle } from '@/hooks/use-toggle';
-import { cn } from '@/lib/utils';
-import { useAudioStore } from '@/store/audioStore';
-import { type BaseProps } from '@/types/base.interface';
-import { handleWait } from '@/utils/handle-wait';
+import AudioWave from "@/components/motions/AudioWave";
+import { MotionButton } from "@/components/motions/motionButton";
+import { Drawer, DrawerTrigger } from "@/components/ui/drawer";
+import { usePlayer } from "@/context/playerContext";
+import { useToggle } from "@/hooks/use-toggle";
+import { cn } from "@/lib/utils";
+import { useAudioStore } from "@/store/audioStore";
+import { type BaseProps } from "@/types/base.interface";
+import { handleWait } from "@/utils/handle-wait";
 import {
   DotsThreeVerticalIcon,
   HeartIcon,
@@ -18,17 +18,17 @@ import {
   SkipBackIcon,
   SkipForwardIcon,
   UserListIcon,
-} from '@phosphor-icons/react/dist/ssr';
-import { Portal } from '@radix-ui/react-portal';
-import { ChevronDown } from 'lucide-react';
-import { motion } from 'motion/react';
-import Image from 'next/image';
-import * as React from 'react';
-import { PlayerSlider } from '@/components/songs/ui/player-slider';
-import { PlayerAnimateDuration } from './player-animate-duration';
-import { PlayerDrawer } from './player-drawer';
-import { useIsMobile } from '@/hooks/use-mobile';
-import {useCurrentSong} from '@/hooks/songs/use-current-song'
+} from "@phosphor-icons/react/dist/ssr";
+import { Portal } from "@radix-ui/react-portal";
+import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
+import Image from "next/image";
+import * as React from "react";
+import { PlayerSlider } from "@/components/songs/ui/player-slider";
+import { PlayerAnimateDuration } from "./player-animate-duration";
+import { PlayerDrawer } from "./player-drawer";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useCurrentSong } from "@/hooks/songs/use-current-song";
 
 function OverlayPlayer({ children, open }: BaseProps & { open: boolean }) {
   const { isLoading } = useAudioStore();
@@ -50,11 +50,11 @@ function OverlayPlayer({ children, open }: BaseProps & { open: boolean }) {
         //   }
         // }}
         className={cn(
-          open ? 'pointer-events-auto' : 'pointer-events-none',
-          'fixed inset-0 z-50 overflow-y-auto scrollbar-none',
+          open ? "pointer-events-auto" : "pointer-events-none",
+          "fixed inset-0 z-50 overflow-y-auto scrollbar-none",
           isLoading
-            ? 'bg-secondary-foreground/60 flex justify-center items-center dark:bg-background-layer/60'
-            : 'bg-secondary-foreground dark:bg-background-layer'
+            ? "bg-secondary-foreground/60 flex justify-center items-center dark:bg-background-layer/60"
+            : "bg-secondary-foreground dark:bg-background-layer",
         )}
       >
         {isLoading ? (
@@ -73,13 +73,13 @@ const Player = () => {
   const togglePlay = useAudioStore((s) => s.togglePlay);
   const currentSong = useAudioStore((s) => s.currentSong);
   const togglePlaying = useAudioStore((s) => s.togglePlaying);
-  const {title, artist, cover, username } = useCurrentSong()
+  const { title, artist, cover, username } = useCurrentSong();
 
   const { value: isFavorite, toggle } = useToggle();
 
   return (
     <div
-      style={{ backgroundColor: `${dominantColor || '#000000'}` }}
+      style={{ backgroundColor: `${dominantColor || "#000000"}` }}
       className="px-2 size-full font-montserrat text-[#E7E9EA] bg-linear-to-b from-transparent to-black/90 to-80% flex flex-col"
     >
       <Drawer>
@@ -94,18 +94,15 @@ const Player = () => {
           <AudioWave active={isPlaying} />
           <DrawerTrigger asChild>
             <MotionButton className="active:opacity-80 hover:bg-transparent! lg:hover:bg-accent/30! active:bg-accent/30!">
-              <DotsThreeVerticalIcon weight={'bold'} className="size-8" />
+              <DotsThreeVerticalIcon weight={"bold"} className="size-8" />
             </MotionButton>
           </DrawerTrigger>
         </div>
         <div className="flex flex-col items-center gap-3 lg:gap-6 px-4 md:flex-row md:items-start">
           <div className="w-full overflow-hidden transition-transform duration-150 active:scale-98 rounded-sm md:w-[30%] bg-linear-to-tr from-muted/20 to-muted/80 border-muted-foreground/20">
             <Image
-              src={
-                cover ||
-                '/img/fallback/player_cover_fallback.png'
-              }
-              alt={title || 'melodayz'}
+              src={cover || "/img/fallback/player_cover_fallback.png"}
+              alt={title || "melodayz"}
               className="object-cover"
               loading="lazy"
               width={1000}
@@ -114,9 +111,7 @@ const Player = () => {
           </div>
           <div className="flex w-full">
             <div className="grow">
-              <h3 className="text-xl lg:text-3xl font-bold">
-                {title}
-              </h3>
+              <h3 className="text-xl lg:text-3xl font-bold">{title}</h3>
               <p className="text-sm lg:text-lg font-medium text-secondary-foreground/80 dark:text-foreground/80 font-inter">
                 {artist} - {username}
               </p>
@@ -128,7 +123,7 @@ const Player = () => {
               >
                 <HeartIcon
                   className="size-10"
-                  weight={isFavorite ? 'fill' : 'regular'}
+                  weight={isFavorite ? "fill" : "regular"}
                 />
               </MotionButton>
             </div>
@@ -144,10 +139,10 @@ const Player = () => {
               disabled={true}
               className="active:opacity-80 active:bg-transparent! hover:bg-transparent! lg:hover:bg-accent/30!"
             >
-              <UserListIcon weight={'bold'} className="size-8" />
+              <UserListIcon weight={"bold"} className="size-8" />
             </MotionButton>
             <MotionButton className="active:opacity-80 active:bg-transparent! hover:bg-transparent! lg:hover:bg-accent/30!">
-              <SkipBackIcon weight={'fill'} className="size-8" />
+              <SkipBackIcon weight={"fill"} className="size-8" />
             </MotionButton>
             <MotionButton
               onClick={() => {
@@ -157,16 +152,16 @@ const Player = () => {
               className="p-5 lg:p-4 bg-white active:bg-white/80! hover:bg-white! lg:hover:bg-white/80! active:opacity-80"
             >
               {isPlaying ? (
-                <PauseIcon weight={'fill'} className="size-6 text-black/90" />
+                <PauseIcon weight={"fill"} className="size-6 text-black/90" />
               ) : (
-                <PlayIcon weight={'fill'} className="size-6 text-black/90" />
+                <PlayIcon weight={"fill"} className="size-6 text-black/90" />
               )}
             </MotionButton>
             <MotionButton className="active:opacity-80 active:bg-transparent! hover:bg-transparent! lg:hover:bg-accent/30!">
-              <SkipForwardIcon weight={'fill'} className="size-8" />
+              <SkipForwardIcon weight={"fill"} className="size-8" />
             </MotionButton>
             <MotionButton className="active:opacity-80 active:bg-transparent! hover:bg-transparent! lg:hover:bg-accent/30!">
-              <QueueIcon weight={'bold'} className="size-8" />
+              <QueueIcon weight={"bold"} className="size-8" />
             </MotionButton>
           </div>
         </div>

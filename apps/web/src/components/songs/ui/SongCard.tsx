@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
 // import { MotionButton } from '@/components/motions/motionButton';
 // import { Playing } from '@/animations/motion/Playing';
 // import { formatDuration as format } from '@/libs/formatDuration';
 // import timeAgo from '@/libs/timeAgo';
-import { AspectRatio } from '@/components/ui/aspect-ratio';
-import type { SongProps } from '@/types/songs/song.interface';
-import Image from 'next/image';
-import * as React from 'react';
-import { useState } from 'react';
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import type { SongProps } from "@/types/songs/song.interface";
+import Image from "next/image";
+import * as React from "react";
+import { useState } from "react";
 // import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import AudioWave from '@/components/motions/AudioWave';
+import AudioWave from "@/components/motions/AudioWave";
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardTitle,
-} from '@/components/ui/card';
-import { usePlayer } from '@/context/playerContext';
-import { useAudioStore } from '@/store/audioStore';
+} from "@/components/ui/card";
+import { usePlayer } from "@/context/playerContext";
+import { useAudioStore } from "@/store/audioStore";
 
 // Vibe Card
 const VibeCard = ({ song }: SongProps) => {
@@ -45,8 +45,8 @@ const VibeCard = ({ song }: SongProps) => {
         >
           {imgLoading ? (
             <Image
-              src={'/img/fallback/card_cover_fallback.png'}
-              alt={song.title + '-' + song.id}
+              src={"/img/fallback/card_cover_fallback.png"}
+              alt={song.title + "-" + song.id}
               onLoad={() => setImgLoading(false)}
               className="object-cover size-full"
               width={1000}
@@ -56,9 +56,9 @@ const VibeCard = ({ song }: SongProps) => {
             <Image
               src={
                 song.songCover.coverUrl ||
-                '/img/fallback/card_cover_fallback.png'
+                "/img/fallback/card_cover_fallback.png"
               }
-              alt={song.title + '-' + song.id}
+              alt={song.title + "-" + song.id}
               onLoad={() => setImgLoading(false)}
               className="object-cover size-full"
               loading="lazy"
@@ -110,8 +110,8 @@ const AlbumCard = ({ song }: SongProps) => {
         >
           {imgLoading ? (
             <Image
-              src={'/img/fallback/card_cover_fallback.png'}
-              alt={song.title + '-' + song.id}
+              src={"/img/fallback/card_cover_fallback.png"}
+              alt={song.title + "-" + song.id}
               onLoad={() => setImgLoading(false)}
               className="object-cover size-full"
               width={1000}
@@ -121,9 +121,9 @@ const AlbumCard = ({ song }: SongProps) => {
             <Image
               src={
                 song.songCover.coverUrl ||
-                '/img/fallback/card_cover_fallback.png'
+                "/img/fallback/card_cover_fallback.png"
               }
-              alt={song.title + '-' + song.id}
+              alt={song.title + "-" + song.id}
               onLoad={() => setImgLoading(false)}
               className="object-cover size-full"
               loading="lazy"

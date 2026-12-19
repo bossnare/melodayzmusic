@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useToggle } from '@/hooks/use-toggle';
-import { createContext, useContext, useState } from 'react';
-import { type BaseProps } from '@/types/base.interface';
-import { useEffect, useRef } from 'react';
-import ColorThief from 'colorthief';
-import Image from 'next/image';
-import PlayerTitleSync from '@/services/player-title-sync';
-import { useAudioStore } from '@/store/audioStore';
-import { HandleEndedSong } from '@/services/handle-ended-song';
-import * as React from 'react';
-import { mediaSessionMetadata } from '@/services/media.session.api';
+import { useToggle } from "@/hooks/use-toggle";
+import { createContext, useContext, useState } from "react";
+import { type BaseProps } from "@/types/base.interface";
+import { useEffect, useRef } from "react";
+import ColorThief from "colorthief";
+import Image from "next/image";
+import PlayerTitleSync from "@/services/player-title-sync";
+import { useAudioStore } from "@/store/audioStore";
+import { HandleEndedSong } from "@/services/handle-ended-song";
+import * as React from "react";
+import { mediaSessionMetadata } from "@/services/media.session.api";
 
 type PlayerContextType = {
   show: boolean;
@@ -39,7 +39,7 @@ export function PlayerProvider({ children }: BaseProps) {
     if (!imgRef.current) return;
 
     const img = imgRef.current;
-    img.crossOrigin = 'anonymous';
+    img.crossOrigin = "anonymous";
     img.onload = () => {
       if (img.naturalWidth === 0 || img.naturalHeight === 0) return; // image not loaded properly
       const colorThief = new ColorThief();
@@ -49,7 +49,7 @@ export function PlayerProvider({ children }: BaseProps) {
     };
     img.src =
       currentSong?.songCover.coverUrl ||
-      '/img/fallback/player_cover_fallback.png';
+      "/img/fallback/player_cover_fallback.png";
   }, [currentSong]);
 
   return (
@@ -68,13 +68,13 @@ export function PlayerProvider({ children }: BaseProps) {
       <HandleEndedSong />
 
       {children}
-      <Image src="" ref={imgRef} alt="" style={{ display: 'none' }} />
+      <Image src="" ref={imgRef} alt="" style={{ display: "none" }} />
     </PlayerContext>
   );
 }
 
 export function usePlayer() {
   const ctx = useContext(PlayerContext);
-  if (!ctx) throw new Error('usePlayer must be used inside PlayerProvider');
+  if (!ctx) throw new Error("usePlayer must be used inside PlayerProvider");
   return ctx;
 }

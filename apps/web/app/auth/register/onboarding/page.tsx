@@ -1,62 +1,62 @@
-'use client';
+"use client";
 
 import {
   StepFourCard,
   StepOneCard,
   StepThreeCard,
   StepTwoCard,
-} from '@/components/auth/AuthCard';
-import { AuthCtaButton } from '@/components/auth/AuthCtaButton';
-import { AuthHeaderSwitch } from '@/components/auth/AuthHeaderSwitch';
+} from "@/components/auth/AuthCard";
+import { AuthCtaButton } from "@/components/auth/AuthCtaButton";
+import { AuthHeaderSwitch } from "@/components/auth/AuthHeaderSwitch";
 import {
   AuthPageWrapper,
   StepCardWrapper,
-} from '@/components/auth/AuthWrapper';
-import { StepNavigation, totalSteps } from '@/components/auth/StepNavigation';
-import { MotionButton } from '@/components/motions/motionButton';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { useCheckField } from '@/hooks/useCheckField';
-import api from '@/lib/api';
-import { cn } from '@/lib/utils';
-import { EMAIL_REGEX, USERNAME_REGEX } from '@/lib/validators/regex';
-import { registerSchema, type stepFormType } from '@/schemas/register';
-import { vibrate } from '@/utils/vibration';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { AxiosError } from 'axios';
-import { ChevronLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+} from "@/components/auth/AuthWrapper";
+import { StepNavigation, totalSteps } from "@/components/auth/StepNavigation";
+import { MotionButton } from "@/components/motions/motionButton";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useCheckField } from "@/hooks/useCheckField";
+import api from "@/lib/api";
+import { cn } from "@/lib/utils";
+import { EMAIL_REGEX, USERNAME_REGEX } from "@/lib/validators/regex";
+import { registerSchema, type stepFormType } from "@/schemas/register";
+import { vibrate } from "@/utils/vibration";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AxiosError } from "axios";
+import { ChevronLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { FormProvider, useForm } from "react-hook-form";
 
-const stepFields: Record<number, 'step1' | 'step2' | 'step3'> = {
-  1: 'step1',
-  2: 'step2',
-  3: 'step3',
+const stepFields: Record<number, "step1" | "step2" | "step3"> = {
+  1: "step1",
+  2: "step2",
+  3: "step3",
 };
 
 export default function StepPage() {
   const form = useForm({
     resolver: zodResolver(registerSchema),
-    mode: 'onChange',
+    mode: "onChange",
     defaultValues: {
-      step1: { pseudo: '', username: '' },
-      step2: { email: '' },
+      step1: { pseudo: "", username: "" },
+      step2: { email: "" },
       step3: {
-        password: '',
-        confirmPassword: '',
+        password: "",
+        confirmPassword: "",
       },
       step4: {
-        birthday: '',
-        country: '',
-        genre: 'homme',
+        birthday: "",
+        country: "",
+        genre: "homme",
       },
     },
   });
 
   const [step, setStep] = useState(
-    process.env.NODE_ENV === 'development' ? 4 : 1
+    process.env.NODE_ENV === "development" ? 4 : 1,
   );
-  const [dir, setDir] = useState<'prev' | 'next'>('next');
+  const [dir, setDir] = useState<"prev" | "next">("next");
   const [isLoadingNext, setIsLoadingNext] = useState(false);
   const [registerLoading, setRegisterLoading] = useState(false);
   const { checkField, isChecking } = useCheckField();
@@ -64,7 +64,7 @@ export default function StepPage() {
   const pending = isLoadingNext || isChecking || registerLoading || isPending;
   const router = useRouter();
   const finalStep = step >= totalSteps - 1;
-  const textLoading = finalStep ? 'Création du compte...' : 'Un instant...';
+  const textLoading = finalStep ? "Création du compte..." : "Un instant...";
   const isMobile = useIsMobile();
 
   const handleRegister = async (data: stepFormType) => {
@@ -80,19 +80,19 @@ export default function StepPage() {
     };
     try {
       setRegisterLoading(true);
-      const res = await api.post('/auth/register', payload);
+      const res = await api.post("/auth/register", payload);
       if (res.data) {
         const expiresAt = Date.now() + 15 * 60 * 1000;
         sessionStorage.setItem(
-          'tempAuth',
+          "tempAuth",
           JSON.stringify({
             email: payload.email,
             password: payload.password,
             expiresAt,
-          })
+          }),
         );
         startTransition(() => {
-          router.replace('/auth/register/congratulation');
+          router.replace("/auth/register/congratulation");
         });
       }
     } catch (error) {
@@ -110,11 +110,11 @@ export default function StepPage() {
     let canNext = isValidStep;
 
     if (step === 1) {
-      const username = form.getValues('step1.username');
+      const username = form.getValues("step1.username");
       if (!USERNAME_REGEX.test(username)) return;
-      const exist = await checkField('/auth/username-check', { username });
+      const exist = await checkField("/auth/username-check", { username });
       if (exist) {
-        form.setError('step1.username', {
+        form.setError("step1.username", {
           message:
             "Ce nom d'utilisateur est déjà pris, choisissez-en un autre.",
         });
@@ -123,23 +123,23 @@ export default function StepPage() {
     }
 
     if (step === 2) {
-      const email = form.getValues('step2.email');
+      const email = form.getValues("step2.email");
       if (!EMAIL_REGEX.test(email)) return;
-      const exist = await checkField('/auth/email-check', { email });
+      const exist = await checkField("/auth/email-check", { email });
       if (exist) {
-        form.setError('step2.email', {
-          message: 'Oops ! Cette adresse est déjà utulisée, essayer une autre.',
+        form.setError("step2.email", {
+          message: "Oops ! Cette adresse est déjà utulisée, essayer une autre.",
         });
         canNext = false;
       }
     }
 
     if (step === 3) {
-      const password = form.getValues('step3.password');
-      const confirmPassword = form.getValues('step3.confirmPassword');
+      const password = form.getValues("step3.password");
+      const confirmPassword = form.getValues("step3.confirmPassword");
       if (confirmPassword !== password) {
-        form.setError('step3.confirmPassword', {
-          message: 'Oops ! Les mots de passe ne correspondent pas.',
+        form.setError("step3.confirmPassword", {
+          message: "Oops ! Les mots de passe ne correspondent pas.",
         });
         canNext = false;
       }
@@ -149,9 +149,9 @@ export default function StepPage() {
       setIsLoadingNext(true);
       setTimeout(() => {
         setStep((step) => step + 1);
-        setDir('next');
+        setDir("next");
         setIsLoadingNext(false);
-        vibrate('subtle');
+        vibrate("subtle");
       }, 600);
     }
   };
@@ -176,14 +176,14 @@ export default function StepPage() {
           <MotionButton
             onClick={() => {
               setStep((step) => step - 1);
-              setDir('prev');
+              setDir("prev");
               setTimeout(() => {
-                vibrate('low');
+                vibrate("low");
               }, 200);
             }}
             className={cn(
-              step <= 1 && 'opacity-0 pointer-events-none',
-              'text-foreground/80 hover:text-foreground p-3'
+              step <= 1 && "opacity-0 pointer-events-none",
+              "text-foreground/80 hover:text-foreground p-3",
             )}
           >
             <ChevronLeft className="size-10" />
@@ -205,8 +205,8 @@ export default function StepPage() {
           >
             <StepCardWrapper
               key={step}
-              initial={{ x: dir === 'next' ? 100 : -100, opacity: 0 }}
-              exit={{ x: dir === 'next' ? -100 : 100, opacity: 0 }}
+              initial={{ x: dir === "next" ? 100 : -100, opacity: 0 }}
+              exit={{ x: dir === "next" ? -100 : 100, opacity: 0 }}
             >
               {step === 1 && <StepOneCard isPending={pending} form={form} />}
               {step === 2 && <StepTwoCard isPending={pending} form={form} />}
@@ -217,11 +217,11 @@ export default function StepPage() {
               textLoading={textLoading}
               isPending={pending}
               onClick={handleClickNext}
-              type={finalStep ? 'submit' : 'button'}
-              size={isMobile ? 'xl' : 'lg'}
+              type={finalStep ? "submit" : "button"}
+              size={isMobile ? "xl" : "lg"}
               className="mx-auto rounded-full w-8/9 sm:w-2/3 transition-none!"
             >
-              {finalStep ? 'Créer mon compte' : 'Suivant'}
+              {finalStep ? "Créer mon compte" : "Suivant"}
             </AuthCtaButton>
           </form>
         </FormProvider>

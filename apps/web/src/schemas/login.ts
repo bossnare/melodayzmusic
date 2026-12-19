@@ -1,11 +1,11 @@
-import { EMAIL_REGEX } from '@/lib/validators/regex';
-import { z } from 'zod';
+import { EMAIL_REGEX } from "@/lib/validators/regex";
+import { z } from "zod";
 
 export const loginSchema = z.object({
   email: z
     .string()
-    .refine((val) => val.trim() !== '', { message: '' })
-    .regex(EMAIL_REGEX, { message: 'Email invalide.' }),
+    .refine((val) => val.trim() !== "", { message: "" })
+    .regex(EMAIL_REGEX, { message: "Email invalide." }),
   // .refine(
   //   (data) => {
   //     const value = data.trim();
@@ -20,8 +20,8 @@ export const loginSchema = z.object({
   // ),
   password: z
     .string()
-    .refine((val) => val.trim() !== '', { message: '' })
-    .min(8, { message: 'Trop court (8 caractères min.)' }),
+    .refine((val) => val.trim() !== "", { message: "" })
+    .min(8, { message: "Trop court (8 caractères min.)" }),
 });
 
 export type loginFormType = z.infer<typeof loginSchema>;

@@ -3,8 +3,8 @@ import {
   PASS_REGEX,
   PSEUDO_REGEX,
   USERNAME_REGEX,
-} from '@/lib/validators/regex';
-import { z } from 'zod';
+} from "@/lib/validators/regex";
+import { z } from "zod";
 
 const minAge = 13;
 const now = new Date();
@@ -14,9 +14,9 @@ export const registerSchema = z.object({
     pseudo: z
       .string()
       .trim()
-      .min(3, { message: 'Le pseudo doit contenir au moins 3 caractères.' })
-      .max(20, { message: 'Le pseudo ne doit pas dépasser 20 caractères.' })
-      .regex(PSEUDO_REGEX, 'Le pseudo doit contenier au maximum 3 mots.'),
+      .min(3, { message: "Le pseudo doit contenir au moins 3 caractères." })
+      .max(20, { message: "Le pseudo ne doit pas dépasser 20 caractères." })
+      .regex(PSEUDO_REGEX, "Le pseudo doit contenier au maximum 3 mots."),
     username: z
       .string()
       .trim()
@@ -25,24 +25,24 @@ export const registerSchema = z.object({
       .regex(USERNAME_REGEX, "Nom d'utilisateur invalide."),
   }),
   step2: z.object({
-    email: z.string().regex(EMAIL_REGEX, 'Email invalide.'),
+    email: z.string().regex(EMAIL_REGEX, "Email invalide."),
   }),
   step3: z.object({
     password: z
       .string()
-      .min(6, 'Le mot de passe doit contenir au moins 6 caractères.')
+      .min(6, "Le mot de passe doit contenir au moins 6 caractères.")
       .regex(
         PASS_REGEX,
-        'Le mot de passe doit contenir majuscule, minuscule et chiffre.'
+        "Le mot de passe doit contenir majuscule, minuscule et chiffre.",
       ),
     confirmPassword: z
       .string()
-      .refine((val) => val.trim() !== '', { message: '' }),
+      .refine((val) => val.trim() !== "", { message: "" }),
   }),
   step4: z.object({
     birthday: z
       .string()
-      .nonempty('Date de naissance requise.')
+      .nonempty("Date de naissance requise.")
       .refine(
         (val) => {
           const bday = new Date(val);
@@ -56,10 +56,10 @@ export const registerSchema = z.object({
 
           return age >= minAge;
         },
-        { message: 'Vous devez avoir au moins 13 ans pour continuer.' }
+        { message: "Vous devez avoir au moins 13 ans pour continuer." },
       ),
-    country: z.string().nonempty('Veuillez sélectionner votre pays.'),
-    genre: z.string().nonempty('Veuillez sélectionner votre genre.'),
+    country: z.string().nonempty("Veuillez sélectionner votre pays."),
+    genre: z.string().nonempty("Veuillez sélectionner votre genre."),
   }),
 });
 

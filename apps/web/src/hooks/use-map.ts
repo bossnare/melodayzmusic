@@ -1,5 +1,5 @@
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export const useMap = () => {
   const [isAtProfil, setIsAtProfil] = useState(false);
@@ -9,10 +9,10 @@ export const useMap = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    setIsAtProfil(pathname === '/dashboard/profile');
-    setIsAtHome(pathname === '/dashboard');
-    setIsAtLibrary(pathname === '/dashboard/library');
-    setIsAtExplore(pathname === '/dashboard/explore');
+    setIsAtProfil(pathname === "/dashboard/profile");
+    setIsAtHome(pathname === "/dashboard");
+    setIsAtLibrary(pathname === "/dashboard/library");
+    setIsAtExplore(pathname === "/dashboard/explore");
   }, [pathname]);
 
   return { isAtHome, isAtProfil, isAtExplore, isAtLibrary };

@@ -1,15 +1,15 @@
-import { useEmblaProgress } from '@/hooks/useEmblaProgress';
-import ChevronControl from './ChevronControl';
-import SoftFade from './SoftFade';
-import { type VibeProps } from '@/types/songs/stream.interface';
+import { useEmblaProgress } from "@/hooks/useEmblaProgress";
+import ChevronControl from "./ChevronControl";
+import SoftFade from "./SoftFade";
+import { type VibeProps } from "@/types/songs/stream.interface";
 
 const VibeStream = ({ children, pseudo }: VibeProps & { pseudo?: string }) => {
   const { emblaRef, showFadeStart, showFadeEnd, scrollPrev, scrollNext } =
-    useEmblaProgress(true, 2, 0.6, 'start', true);
+    useEmblaProgress(true, 2, 0.6, "start", true);
 
   return (
     <section>
-      <h3 className="text-section">Fait pour {pseudo || 'vous'}</h3>
+      <h3 className="text-section">Fait pour {pseudo || "vous"}</h3>
       <div className="relative">
         <ChevronControl
           onClickLeft={scrollPrev}

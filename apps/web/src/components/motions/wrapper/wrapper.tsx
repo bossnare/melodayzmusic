@@ -1,6 +1,6 @@
-import { useIsMobile } from '@/hooks/use-mobile';
-import type { BaseProps } from '@/types/base.interface';
-import { motion } from 'motion/react';
+import { useIsMobile } from "@/hooks/use-mobile";
+import type { BaseProps } from "@/types/base.interface";
+import { motion } from "motion/react";
 
 const Wrapper = ({ children }: BaseProps) => {
   return (
@@ -9,7 +9,7 @@ const Wrapper = ({ children }: BaseProps) => {
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: -50, opacity: 0 }}
       transition={{
-        type: 'spring',
+        type: "spring",
         stiffness: 500,
         damping: 50,
         mass: 1.2,

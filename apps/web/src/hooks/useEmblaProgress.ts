@@ -1,12 +1,12 @@
-import useEmblaCarousel from 'embla-carousel-react';
-import { useEffect, useState } from 'react';
+import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useState } from "react";
 
 const useEmblaProgress = (
   dragFree: boolean,
   slidesScroll: number,
   threshold: number,
-  align: 'start' | 'center' | 'end',
-  skipSnaps: boolean
+  align: "start" | "center" | "end",
+  skipSnaps: boolean,
 ) => {
   const [showFadeStart, setShowFadeStart] = useState(false);
   const [showFadeEnd, setShowFadeEnd] = useState(true);
@@ -16,7 +16,7 @@ const useEmblaProgress = (
     slidesToScroll: slidesScroll,
     inViewThreshold: threshold,
     align: align,
-    containScroll: 'trimSnaps',
+    containScroll: "trimSnaps",
     skipSnaps: skipSnaps,
   });
 
@@ -34,8 +34,8 @@ const useEmblaProgress = (
       setShowFadeEnd(progress < 1);
     };
 
-    emblaApi.on('scroll', updateProgress);
-    emblaApi.on('reInit', updateProgress);
+    emblaApi.on("scroll", updateProgress);
+    emblaApi.on("reInit", updateProgress);
   }, [emblaApi, progress]);
 
   return {

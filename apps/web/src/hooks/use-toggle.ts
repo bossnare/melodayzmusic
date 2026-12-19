@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback } from "react";
 
 export const useToggle = (initial: boolean = false) => {
   const [value, setValue] = useState(initial);

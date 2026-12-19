@@ -1,6 +1,6 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { MotionButton } from '@/components/motions/motionButton';
-import { cn } from '@/lib/utils';
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { MotionButton } from "@/components/motions/motionButton";
+import { cn } from "@/lib/utils";
 
 interface ControlInterface {
   className: string;
@@ -19,7 +19,7 @@ const ChevronControl = ({
       <div
         className={cn(
           className,
-          'absolute -left-2 z-6 hidden lg:block -translate-y-1/2'
+          "absolute -left-2 z-6 hidden lg:block -translate-y-1/2",
         )}
       >
         <MotionButton
@@ -33,7 +33,7 @@ const ChevronControl = ({
       <div
         className={cn(
           className,
-          'absolute -right-2 z-6 hidden lg:block -translate-y-1/2'
+          "absolute -right-2 z-6 hidden lg:block -translate-y-1/2",
         )}
       >
         <MotionButton

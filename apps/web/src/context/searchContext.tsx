@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useToggle } from '@/hooks/use-toggle';
-import { createContext, useContext } from 'react';
-import { useRef } from 'react';
-import { type BaseProps } from '@/types/base.interface';
+import { useToggle } from "@/hooks/use-toggle";
+import { createContext, useContext } from "react";
+import { useRef } from "react";
+import { type BaseProps } from "@/types/base.interface";
 
 type SearchContextType = {
   setIsOpenSearchFalse: () => void;
@@ -50,6 +50,6 @@ export function SearchProvider({ children }: BaseProps) {
 
 export function useSearch() {
   const ctx = useContext(SearchContext);
-  if (!ctx) throw new Error('useSearch must be used inside SearchProvider');
+  if (!ctx) throw new Error("useSearch must be used inside SearchProvider");
   return ctx;
 }

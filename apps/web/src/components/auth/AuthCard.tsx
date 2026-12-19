@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -9,31 +9,31 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { useCheckField } from '@/hooks/useCheckField';
-import { useLoadingPath } from '@/hooks/useLoadingPath';
-import { EMAIL_REGEX, USERNAME_REGEX } from '@/lib/validators/regex';
-import { type loginFormType } from '@/schemas/login';
-import { type stepFormType } from '@/schemas/register';
-import { vibrate, waitVibrate } from '@/utils/vibration';
-import axios from 'axios';
-import { Lock, Mail, NotebookPen, UserRoundPen } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
-import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { UseFormReturn } from 'react-hook-form';
-import { MelodayzMusic } from '../branding/logo';
-import { Button } from '../ui/button';
-import { AuthCtaButton } from './AuthCtaButton';
-import { StepCardWrapper } from './AuthWrapper';
-import { PasswordInput, UsernameInput } from './CustomInput';
-import { DatePicker } from './date-picker';
-import { Divide } from './Divide';
-import { Provider } from './Provider';
-import { RadioGroup1 } from './radio-group1';
-import { SelectScrollable } from './select-scrollable';
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useCheckField } from "@/hooks/useCheckField";
+import { useLoadingPath } from "@/hooks/useLoadingPath";
+import { EMAIL_REGEX, USERNAME_REGEX } from "@/lib/validators/regex";
+import { type loginFormType } from "@/schemas/login";
+import { type stepFormType } from "@/schemas/register";
+import { vibrate, waitVibrate } from "@/utils/vibration";
+import axios from "axios";
+import { Lock, Mail, NotebookPen, UserRoundPen } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { UseFormReturn } from "react-hook-form";
+import { MelodayzMusic } from "../branding/logo";
+import { Button } from "../ui/button";
+import { AuthCtaButton } from "./AuthCtaButton";
+import { StepCardWrapper } from "./AuthWrapper";
+import { PasswordInput, UsernameInput } from "./CustomInput";
+import { DatePicker } from "./date-picker";
+import { Divide } from "./Divide";
+import { Provider } from "./Provider";
+import { RadioGroup1 } from "./radio-group1";
+import { SelectScrollable } from "./select-scrollable";
 
 function Title({ children }: { children: React.ReactNode }) {
   return (
@@ -61,7 +61,7 @@ function LoginCard({
   return (
     <AnimatePresence>
       <motion.div
-        key={pathname + 'login'}
+        key={pathname + "login"}
         className="w-full"
         initial={isMobile ? { scale: 1.1, opacity: 0 } : { y: 100, opacity: 0 }}
         animate={
@@ -69,7 +69,7 @@ function LoginCard({
         }
         exit={isMobile ? { scale: 0.8, opacity: 0 } : { y: 0, opacity: 0 }}
         transition={{
-          type: 'spring',
+          type: "spring",
           stiffness: isMobile ? 300 : 400,
           damping: isMobile ? 30 : 26,
           mass: 1.2,
@@ -161,7 +161,7 @@ function LoginCard({
 // register card
 const RegisterCard = () => {
   const { isPending, handleClickTab } = useLoadingPath(
-    '/auth/register/onboarding'
+    "/auth/register/onboarding",
   );
 
   return (
@@ -191,7 +191,7 @@ const RegisterCard = () => {
 
           {/* divide */}
           <Divide />
-          <Provider size={'xl'} />
+          <Provider size={"xl"} />
         </div>
       </Card>
     </StepCardWrapper>
@@ -208,11 +208,11 @@ const StepOneCard = ({
   const [usernameVerified, setUsernameVerified] = useState(false);
   const [autocheckLoading, setAutocheckLoading] = useState(false);
   const { checkField, isChecking } = useCheckField();
-  const username = form.getValues('step1.username');
+  const username = form.getValues("step1.username");
   const validUsername = USERNAME_REGEX.test(username);
 
   useEffect(() => {
-    if (!validUsername || username === '') return;
+    if (!validUsername || username === "") return;
 
     const controller = new AbortController();
 
@@ -224,7 +224,7 @@ const StepOneCard = ({
           {
             username: username,
           },
-          { signal: controller.signal }
+          { signal: controller.signal },
         );
         const exist = await res.data.exist;
         if (exist) {
@@ -247,7 +247,7 @@ const StepOneCard = ({
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleUsernameChange = async (
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const { value } = e.target;
 
@@ -258,18 +258,18 @@ const StepOneCard = ({
         setUsernameVerified(false);
         return;
       }
-      const exist = await checkField('/auth/username-check', {
+      const exist = await checkField("/auth/username-check", {
         username: value,
       });
       if (exist) {
         setUsernameVerified(false);
         setAutocheckLoading(false);
-        form.setError('step1.username', {
+        form.setError("step1.username", {
           message:
             "Ce nom d'utilisateur est déjà pris, choisissez-en un autre.",
         });
       } else {
-        form.clearErrors('step1.username');
+        form.clearErrors("step1.username");
         setUsernameVerified(true);
       }
     }, 500);
@@ -278,7 +278,7 @@ const StepOneCard = ({
   return (
     <Card className="p-4 dark:px-2 dark:py-4 dark:md:p-4 dark:border-0 bg-card/80 dark:bg-card/6 dark:backdrop-blur-sm">
       <Title>
-        Crée ton identité <UserRoundPen className="size-4 lg:size-5" />{' '}
+        Crée ton identité <UserRoundPen className="size-4 lg:size-5" />{" "}
       </Title>
       {/* Form Content */}
       <CardContent className="flex flex-col p-1 md:flex-row">
@@ -299,7 +299,7 @@ const StepOneCard = ({
                       autoCorrect="off"
                       placeholder="VibeQueen"
                       {...field}
-                      {...form.register('step1.pseudo')}
+                      {...form.register("step1.pseudo")}
                     />
                   </FormControl>
                   <FormMessage />
@@ -321,7 +321,7 @@ const StepOneCard = ({
                       validUsername={validUsername}
                       isPending={isChecking || autocheckLoading}
                       {...field}
-                      {...form.register('step1.username')}
+                      {...form.register("step1.username")}
                       onChange={(e) => {
                         field.onChange(e);
                         handleUsernameChange(e);
@@ -361,16 +361,16 @@ const StepTwoCard = ({
     // check if invalid username
     debounceRef.current = setTimeout(async () => {
       if (EMAIL_REGEX.test(value)) {
-        const exist = await checkField('/auth/email-check', {
+        const exist = await checkField("/auth/email-check", {
           email: value,
         });
         if (exist) {
-          form.setError('step2.email', {
+          form.setError("step2.email", {
             message:
-              'Oops ! Cette adresse est déjà utulisée, essayer une autre.',
+              "Oops ! Cette adresse est déjà utulisée, essayer une autre.",
           });
         } else {
-          form.clearErrors('step2.email');
+          form.clearErrors("step2.email");
         }
       }
     }, 500);
@@ -393,7 +393,7 @@ const StepTwoCard = ({
                   <FormLabel>Adresse email</FormLabel>
                   <FormControl>
                     <Input
-                      {...form.register('step2.email')}
+                      {...form.register("step2.email")}
                       {...field}
                       disabled={isPending}
                       type="email"
@@ -409,7 +409,7 @@ const StepTwoCard = ({
                   </FormControl>
                   {isChecking && (
                     <FormDescription className="flex gap-1 text-xs opacity-80">
-                      <div className="border-2 rounded-full size-4 border-foreground/50 border-t-transparent animate-spin"></div>{' '}
+                      <div className="border-2 rounded-full size-4 border-foreground/50 border-t-transparent animate-spin"></div>{" "}
                       vérification...
                     </FormDescription>
                   )}
@@ -438,7 +438,7 @@ const StepThreeCard = ({
   return (
     <Card className="p-4 dark:px-2 dark:py-4 dark:md:p-4 dark:border-0 bg-card/80 dark:bg-card/6 dark:backdrop-blur-sm">
       <Title>
-        Un mot de passe qui suit ton rythme{' '}
+        Un mot de passe qui suit ton rythme{" "}
         <Lock className="size-4 lg:size-5" />
       </Title>
       {/* Form Content */}
@@ -453,7 +453,7 @@ const StepThreeCard = ({
                   <FormLabel>Mot de passe</FormLabel>
                   <FormControl>
                     <PasswordInput
-                      {...form.register('step3.password')}
+                      {...form.register("step3.password")}
                       disabled={isPending}
                       autoComplete="new-password"
                       spellCheck="false"
@@ -474,7 +474,7 @@ const StepThreeCard = ({
                   <FormLabel>Confirmation</FormLabel>
                   <FormControl>
                     <PasswordInput
-                      {...form.register('step3.confirmPassword')}
+                      {...form.register("step3.confirmPassword")}
                       disabled={isPending}
                       autoComplete="new-password"
                       placeholder="Confirme ton mot de passe en béton"
@@ -501,7 +501,7 @@ const StepFourCard = ({
 }) => {
   const now = new Date();
   const isNow =
-    form.watch('step4.birthday') === new Date(now).toLocaleDateString('en-CA');
+    form.watch("step4.birthday") === new Date(now).toLocaleDateString("en-CA");
 
   return (
     <Card className="p-4 dark:px-2 dark:py-4 dark:md:p-4 dark:border-0 bg-card/80 dark:bg-card/6 dark:backdrop-blur-sm">
@@ -545,7 +545,7 @@ const StepFourCard = ({
                     <FormLabel>Vous venez de quel pays ?</FormLabel>
                     <FormControl>
                       <SelectScrollable
-                        value={field.value || ''}
+                        value={field.value || ""}
                         onChange={field.onChange}
                         isPending={isPending}
                       />
@@ -565,7 +565,7 @@ const StepFourCard = ({
                   <FormControl>
                     <RadioGroup1
                       onChange={field.onChange}
-                      value={field.value || ''}
+                      value={field.value || ""}
                       className="flex py-6"
                       isPending={isPending}
                     />

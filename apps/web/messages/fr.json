@@ -56,11 +56,7 @@
       "mood": {
         "title": "Le curseur d’humeur",
         "text": "Du calme à l’énergique, d’un seul geste. La sélection s’adapte en douceur.",
-        "labels": [
-          "Calme",
-          "Équilibré",
-          "Énergique"
-        ]
+        "labels": ["Calme", "Équilibré", "Énergique"]
       },
       "countries": {
         "title": "Explorer par pays",
@@ -83,11 +79,7 @@
       "time": {
         "title": "Le bon son au bon moment",
         "text": "Matin, après-midi, soir : la sélection suit votre journée.",
-        "slots": [
-          "Matin",
-          "Après-midi",
-          "Soir"
-        ]
+        "slots": ["Matin", "Après-midi", "Soir"]
       },
       "share": {
         "title": "Ensemble, au même rythme",
@@ -115,11 +107,7 @@
       "title": "Essayez le curseur d’humeur.",
       "text": "Déplacez le curseur, choisissez un pays : la sélection s’adapte en douceur.",
       "mood": "Humeur",
-      "steps": [
-        "Calme",
-        "Équilibré",
-        "Énergique"
-      ],
+      "steps": ["Calme", "Équilibré", "Énergique"],
       "country": "Pays",
       "all": "Tous",
       "selection": "Sélection",
@@ -127,11 +115,7 @@
     },
     "legal": {
       "eyebrow": "Gratuit et légal",
-      "words": [
-        "Gratuit.",
-        "Légal.",
-        "Transparent."
-      ],
+      "words": ["Gratuit.", "Légal.", "Transparent."],
       "items": [
         {
           "title": "Aucun abonnement",

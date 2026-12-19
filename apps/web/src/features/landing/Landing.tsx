@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { MotionConfig } from 'motion/react';
-import { Hero } from './hero/Hero';
-import { Demo } from './sections/Demo';
-import { Features } from './sections/Features';
-import { FinalCta } from './sections/FinalCta';
-import { Footer } from './sections/Footer';
-import { Legal } from './sections/Legal';
-import './landing.css';
+import { MotionConfig } from "motion/react";
+import { Hero } from "./hero/Hero";
+import { Demo } from "./sections/Demo";
+import { Features } from "./sections/Features";
+import { FinalCta } from "./sections/FinalCta";
+import { Footer } from "./sections/Footer";
+import { Legal } from "./sections/Legal";
+import "./landing.css";
 
 type LandingProps = {
   onStart: () => void;

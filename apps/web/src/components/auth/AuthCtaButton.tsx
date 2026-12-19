@@ -1,22 +1,22 @@
-import { Button } from '@/components/ui/button';
-import type { BaseProps } from '@/types/base.interface';
-import { cn } from '@/lib/utils';
-import { Spinner } from '../ui/spinner';
+import { Button } from "@/components/ui/button";
+import type { BaseProps } from "@/types/base.interface";
+import { cn } from "@/lib/utils";
+import { Spinner } from "../ui/spinner";
 
 export const AuthCtaButton = ({
   children,
   className,
   isPending,
   onClick,
-  type = 'button',
-  size = 'lg',
-  textLoading = 'Un instant...',
+  type = "button",
+  size = "lg",
+  textLoading = "Un instant...",
 }: BaseProps & {
   className?: string;
   isPending?: boolean;
   onClick?: () => void;
-  type?: 'button' | 'submit' | 'reset';
-  size?: 'lg' | 'xl';
+  type?: "button" | "submit" | "reset";
+  size?: "lg" | "xl";
   textLoading?: string;
 }) => {
   const handleClick = () => {
@@ -29,10 +29,10 @@ export const AuthCtaButton = ({
       onClick={handleClick}
       size="lg"
       className={cn(
-        size === 'xl' && 'h-11',
-        isPending && 'pointer-events-none',
-        'relative overflow-hidden bg-premium font-semibold',
-        className
+        size === "xl" && "h-11",
+        isPending && "pointer-events-none",
+        "relative overflow-hidden bg-premium font-semibold",
+        className,
       )}
       type={type}
     >

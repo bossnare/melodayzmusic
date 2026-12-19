@@ -1,13 +1,13 @@
-import { useEmblaProgress } from '@/hooks/useEmblaProgress';
-import { type TopArtistProps } from '@/types/songs/stream.interface';
+import { useEmblaProgress } from "@/hooks/useEmblaProgress";
+import { type TopArtistProps } from "@/types/songs/stream.interface";
 
 const TopArtist = ({ children, pseudo }: TopArtistProps) => {
-  const { emblaRef } = useEmblaProgress(true, 2, 0.6, 'start', true);
+  const { emblaRef } = useEmblaProgress(true, 2, 0.6, "start", true);
 
   return (
     <section>
       <h3 className="flex items-center gap-2 pb-4 text-section">
-        Artistes recommandés pour {pseudo || 'vous'}
+        Artistes recommandés pour {pseudo || "vous"}
       </h3>
       <div
         ref={emblaRef}

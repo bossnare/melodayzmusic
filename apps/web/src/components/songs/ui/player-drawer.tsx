@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useCurrentSong } from '@/hooks/songs/use-current-song';
-import { playerLabel } from '@/components/navigation/labels/player.label';
+import { useCurrentSong } from "@/hooks/songs/use-current-song";
+import { playerLabel } from "@/components/navigation/labels/player.label";
 import {
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from '@/components/ui/drawer';
-import { Button } from '@/components/ui/button';
-import { useAudioStore } from '@/store/audioStore';
-import Image from 'next/image';
-import AudioWave from '@/components/motions/AudioWave';
-import { PlayIcon } from '@phosphor-icons/react/dist/ssr';
+} from "@/components/ui/drawer";
+import { Button } from "@/components/ui/button";
+import { useAudioStore } from "@/store/audioStore";
+import Image from "next/image";
+import AudioWave from "@/components/motions/AudioWave";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr";
 
 export function PlayerDrawer({ className }: { className?: string }) {
   const { title, artist, cover } = useCurrentSong();
@@ -28,9 +28,9 @@ export function PlayerDrawer({ className }: { className?: string }) {
           <div className="flex gap-3">
             <div className="rounded-[5px] overflow-hidden size-12 shadow-sm bg-linear-to-tr from-muted/20 via-muted to-muted/40 border-muted-foreground/20">
               <Image
-                src={cover || '/img/fallback/player_cover_fallback.png'}
+                src={cover || "/img/fallback/player_cover_fallback.png"}
                 className="object-cover"
-                alt={title || 'melodayz'}
+                alt={title || "melodayz"}
                 loading="lazy"
                 width={1000}
                 height={1000}
@@ -55,7 +55,7 @@ export function PlayerDrawer({ className }: { className?: string }) {
                   variant="secondary"
                   className="p-4! active:opacity-80!"
                 >
-                  <PlayIcon className="size-6" weight={'fill'} />
+                  <PlayIcon className="size-6" weight={"fill"} />
                 </Button>
               )}
             </div>
@@ -66,7 +66,7 @@ export function PlayerDrawer({ className }: { className?: string }) {
             <ul className="space-y-2 text-lg font-medium font-montserrat">
               {playerLabel.map((label) => (
                 <li key={label.id}>
-                  {' '}
+                  {" "}
                   <Button
                     variant="ghost"
                     size="lg"

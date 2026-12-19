@@ -1,5 +1,5 @@
-import { Skeleton } from '../ui/skeleton';
-import { SongCardSkeleton } from './SongCardSkeleton';
+import { Skeleton } from "../ui/skeleton";
+import { SongCardSkeleton } from "./SongCardSkeleton";
 
 export const DashboardHomeSkeleton = () => {
   return (

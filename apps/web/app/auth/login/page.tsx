@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
-import { AuthHeaderSwitch } from '@/components/auth/AuthHeaderSwitch';
-import { AuthPageWrapper } from '@/components/auth/AuthWrapper';
-import { DialogCloseButton } from '@/components/auth/DialogCloseButton';
-import { Button } from '@/components/ui/button';
-import api from '@/lib/api';
-import { loginSchema, type loginFormType } from '@/schemas/login';
-import { vibrate } from '@/utils/vibration';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { AxiosError } from 'axios';
-import { CircleAlert, X } from 'lucide-react';
-import dynamic from 'next/dynamic';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import { AuthHeaderSwitch } from "@/components/auth/AuthHeaderSwitch";
+import { AuthPageWrapper } from "@/components/auth/AuthWrapper";
+import { DialogCloseButton } from "@/components/auth/DialogCloseButton";
+import { Button } from "@/components/ui/button";
+import api from "@/lib/api";
+import { loginSchema, type loginFormType } from "@/schemas/login";
+import { vibrate } from "@/utils/vibration";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AxiosError } from "axios";
+import { CircleAlert, X } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 const LoginCard = dynamic(
-  () => import('@/components/auth/AuthCard').then((mod) => mod.LoginCard),
+  () => import("@/components/auth/AuthCard").then((mod) => mod.LoginCard),
   {
     ssr: false,
-  }
+  },
 );
 
 export default function LoginPage() {
@@ -32,21 +32,21 @@ export default function LoginPage() {
   const form = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     },
   });
 
   const handleLogin = async (credentials: loginFormType) => {
     try {
       setIsPending(true);
-      const res = await api.post('/auth/login', credentials);
+      const res = await api.post("/auth/login", credentials);
       if (res.data.success) {
         // store token
-        localStorage.setItem('access_token', res.data.access_token);
+        localStorage.setItem("access_token", res.data.access_token);
         // redirect to dashboard
         startTransition(() => {
-          router.replace('/dashboard');
+          router.replace("/dashboard");
         });
       }
     } catch (error) {
@@ -55,10 +55,10 @@ export default function LoginPage() {
         console.log(error);
 
         const unauthorized =
-          res?.data.type === 'account' || res?.data.type === 'password';
+          res?.data.type === "account" || res?.data.type === "password";
 
         if (error && !unauthorized) {
-          vibrate('medium');
+          vibrate("medium");
           toast.custom((t) => (
             <div className="relative flex items-center gap-4 p-3 border shadow-lg bg-destructive-soft text-destructive-soft-foreground rounded-xl border-destructive-soft/80">
               <div className="inset-y-0 flex items-center justify-center h-full text-destructive">
@@ -68,7 +68,7 @@ export default function LoginPage() {
                 <span className="text-sm font-medium">Oups!</span>
                 <span className="text-sm">
                   {error.message}
-                  {error.code === 'ERR_NETWORK' && ', vérifier votre réseau.'}
+                  {error.code === "ERR_NETWORK" && ", vérifier votre réseau."}
                 </span>
               </div>
 
@@ -86,7 +86,7 @@ export default function LoginPage() {
 
         if (unauthorized) {
           setIsErrorCredentials(true);
-          vibrate('soft');
+          vibrate("soft");
         }
       }
     } finally {

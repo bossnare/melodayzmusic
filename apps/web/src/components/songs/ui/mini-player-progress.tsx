@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
-import { throttle } from 'lodash';
-import { useAudioStore } from '@/store/audioStore';
+import { useEffect, useRef } from "react";
+import { throttle } from "lodash";
+import { useAudioStore } from "@/store/audioStore";
 
 export const PlayerProgress = () => {
   const audioRef = useAudioStore((s) => s.audioRef);
@@ -33,8 +33,8 @@ export const PlayerProgress = () => {
       valueRef.current = value;
     }, 300);
 
-    audio.addEventListener('timeupdate', handleTimeUpdate);
-    return () => audio.removeEventListener('timeupdate', handleTimeUpdate);
+    audio.addEventListener("timeupdate", handleTimeUpdate);
+    return () => audio.removeEventListener("timeupdate", handleTimeUpdate);
   }, [audioRef]);
 
   return (

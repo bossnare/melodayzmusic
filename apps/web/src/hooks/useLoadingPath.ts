@@ -1,5 +1,5 @@
-import { usePathname, useRouter } from 'next/navigation';
-import { useTransition } from 'react';
+import { usePathname, useRouter } from "next/navigation";
+import { useTransition } from "react";
 
 export function useLoadingPath(href?: string) {
   const [isPending, startTransition] = useTransition();

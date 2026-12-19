@@ -6,8 +6,8 @@ import {
   // SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import countryFlagEmoji from 'country-flag-emoji';
+} from "@/components/ui/select";
+import countryFlagEmoji from "country-flag-emoji";
 
 export function SelectScrollable({
   value,

@@ -1,24 +1,24 @@
-type VibrationType = 'low' | 'subtle' | 'soft' | 'medium' | 'strong';
+type VibrationType = "low" | "subtle" | "soft" | "medium" | "strong";
 
 export function vibrate(type: VibrationType) {
-  if (!('vibrate' in navigator)) return;
+  if (!("vibrate" in navigator)) return;
 
   switch (type) {
-    case 'low':
+    case "low":
       navigator.vibrate(25);
       break;
-    case 'subtle':
+    case "subtle":
       navigator.vibrate([80, 40, 55]);
       break;
-    case 'soft':
+    case "soft":
       navigator.vibrate(100);
       break;
 
-    case 'medium':
+    case "medium":
       navigator.vibrate([200, 50, 200]);
       break;
 
-    case 'strong':
+    case "strong":
       navigator.vibrate([300, 100, 300, 100, 300]);
       break;
   }
@@ -26,7 +26,7 @@ export function vibrate(type: VibrationType) {
 
 export const waitVibrate = (
   delay: number = 800,
-  type: VibrationType = 'low'
+  type: VibrationType = "low",
 ) => {
   setTimeout(() => {
     vibrate(type);

@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { ContentStream } from '@/components/songs/ContentStream';
-import { useEffect } from 'react';
-import { DashboardHomeSkeleton } from '@/components/skeleton/DashboardHomeSkeleton';
-import { Button } from '@/components/ui/button';
-import { useSong } from '@/api/song.api';
+import { ContentStream } from "@/components/songs/ContentStream";
+import { useEffect } from "react";
+import { DashboardHomeSkeleton } from "@/components/skeleton/DashboardHomeSkeleton";
+import { Button } from "@/components/ui/button";
+import { useSong } from "@/api/song.api";
 
 export default function DashboardHome() {
   const { data: songs, isPending, isError, refetch } = useSong();
-  const navTarget = 'dashboard';
+  const navTarget = "dashboard";
 
   useEffect(() => {
     const savedScroll = sessionStorage.getItem(`scroll-${navTarget}`);
@@ -21,8 +21,8 @@ export default function DashboardHome() {
     const handleScroll = () => {
       sessionStorage.setItem(`scroll-${navTarget}`, String(window.scrollY));
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   if (isError) {

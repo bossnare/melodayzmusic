@@ -1,7 +1,7 @@
-import { Slider } from '@/components/ui/slider';
-import { cn } from '@/lib/utils';
-import { useAudioStore } from '@/store/audioStore';
-import { useEffect, useState } from 'react';
+import { Slider } from "@/components/ui/slider";
+import { cn } from "@/lib/utils";
+import { useAudioStore } from "@/store/audioStore";
+import { useEffect, useState } from "react";
 
 export function PlayerSlider({
   className,
@@ -32,8 +32,8 @@ export function PlayerSlider({
     const handleUpdate = () => {
       if (!isSeeking) setValue(audio.currentTime);
     };
-    audio.addEventListener('timeupdate', handleUpdate);
-    return () => audio.removeEventListener('timeupdate', handleUpdate);
+    audio.addEventListener("timeupdate", handleUpdate);
+    return () => audio.removeEventListener("timeupdate", handleUpdate);
   }, [audioRef, isSeeking]);
 
   return (
@@ -43,13 +43,13 @@ export function PlayerSlider({
       onValueChange={handleChange}
       onValueCommit={handleCommit}
       step={0.1}
-      className={cn(className, 'cursor-pointer! touch-none! select-none!')}
-      trackClassName={needOveride ? 'bg-white/30!' : ''}
-      rangeClassName={needOveride ? 'bg-white!' : ''}
+      className={cn(className, "cursor-pointer! touch-none! select-none!")}
+      trackClassName={needOveride ? "bg-white/30!" : ""}
+      rangeClassName={needOveride ? "bg-white!" : ""}
       thumbClassName={
         needOveride
-          ? 'border-white! bg-white! ring-0! hover:ring-0! focus-visible:ring-0!'
-          : ''
+          ? "border-white! bg-white! ring-0! hover:ring-0! focus-visible:ring-0!"
+          : ""
       }
     />
   );

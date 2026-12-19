@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { MotionButton } from '@/components/motions/motionButton';
-import { Input } from '@/components/ui/input';
-import { Spinner } from '@/components/ui/spinner';
-import { useToggle } from '@/hooks/use-toggle';
-import { cn } from '@/lib/utils';
-import { Check, EyeIcon, EyeOffIcon, OctagonAlert } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useState } from 'react';
+import { MotionButton } from "@/components/motions/motionButton";
+import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
+import { useToggle } from "@/hooks/use-toggle";
+import { cn } from "@/lib/utils";
+import { Check, EyeIcon, EyeOffIcon, OctagonAlert } from "lucide-react";
+import { motion } from "motion/react";
+import { useState } from "react";
 
 const PasswordInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => {
   const { value: showPassword, toggle } = useToggle();
@@ -16,7 +16,7 @@ const PasswordInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => {
   return (
     <div className="relative">
       <Input
-        type={showPassword ? 'text' : 'password'}
+        type={showPassword ? "text" : "password"}
         className="py-6"
         onBlur={() => setFocused(false)}
         onFocus={() => setFocused(true)}
@@ -76,7 +76,7 @@ const UsernameInput = ({
           }}
           transition={{
             duration: 0.6,
-            type: 'spring',
+            type: "spring",
             stiffness: 200,
             mass: 0.5, // overshoot
             damping: 20,
@@ -105,8 +105,8 @@ const UsernameInput = ({
       />
       <span
         className={cn(
-          !validUsername && 'text-muted-foreground',
-          'absolute -translate-y-1/2 left-3 top-1/2 p-0.5 rounded-full'
+          !validUsername && "text-muted-foreground",
+          "absolute -translate-y-1/2 left-3 top-1/2 p-0.5 rounded-full",
         )}
       >
         @

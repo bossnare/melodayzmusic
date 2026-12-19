@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import api from '@/lib/api';
-import { useState } from 'react';
+import api from "@/lib/api";
+import { useState } from "react";
 
 export function useCheckField() {
   const [isChecking, setIsChecking] = useState(false);
   const checkField = async <TResponse, TData extends object>(
     url: string,
-    data: TData
+    data: TData,
   ) => {
     try {
       setIsChecking(true);

@@ -1,7 +1,7 @@
 function handleWait(fn: () => void) {
-    setTimeout(() => {
-      fn();
-    }, 150);
-  }
+  setTimeout(() => {
+    fn();
+  }, 150);
+}
 
-  export {handleWait}
+export { handleWait };

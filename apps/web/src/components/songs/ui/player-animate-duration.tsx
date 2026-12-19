@@ -1,10 +1,10 @@
-import { formatDuration } from '@/utils/formatDuration';
-import { cn } from '@/lib/utils';
-import { useAudioStore } from '@/store/audioStore';
-import { useState, useEffect } from 'react';
+import { formatDuration } from "@/utils/formatDuration";
+import { cn } from "@/lib/utils";
+import { useAudioStore } from "@/store/audioStore";
+import { useState, useEffect } from "react";
 
 export const PlayerAnimateDuration = ({
-  className = 'w-full',
+  className = "w-full",
 }: {
   className?: string;
 }) => {
@@ -19,10 +19,10 @@ export const PlayerAnimateDuration = ({
       setCurrentTime(audioRef?.currentTime || 0);
     };
 
-    audioRef.addEventListener('timeupdate', handleUpdate);
+    audioRef.addEventListener("timeupdate", handleUpdate);
 
     return () => {
-      audioRef.removeEventListener('timeupdate', handleUpdate);
+      audioRef.removeEventListener("timeupdate", handleUpdate);
     };
   }, [audioRef]);
 
@@ -30,7 +30,7 @@ export const PlayerAnimateDuration = ({
     <div
       className={cn(
         className,
-        'flex justify-between w-[calc(100%-2rem)] text-muted-foreground text-xs font-semibold font-inter'
+        "flex justify-between w-[calc(100%-2rem)] text-muted-foreground text-xs font-semibold font-inter",
       )}
     >
       <span>{formatDuration(currentTime)}</span>
