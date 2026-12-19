@@ -24,14 +24,14 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
             {LINKS.map((l) => (
               <li key={l.key}>
-                <Link href={l.href} className="hero-muted transition-colors hover:text-[var(--h-ink)]">{t(l.key)}</Link>
+                <Link href={l.href} data-ripple className="l-flink">{t(l.key)}</Link>
               </li>
             ))}
           </ul>
         </nav>
       </div>
       <div className="hero-muted mt-10 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <a href="https://www.jamendo.com" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[var(--h-ink)]">{t('credit')}</a>
+        <a href="https://www.jamendo.com" target="_blank" rel="noopener noreferrer" data-ripple className="l-flink">{t('credit')}</a>
         <span>© {new Date().getFullYear()} Melodayz</span>
       </div>
     </footer>

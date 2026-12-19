@@ -47,7 +47,7 @@ export function Legal() {
               <Rule delay={i * 0.12} />
               <Reveal delay={i * 0.12}>
                 <details className="l-detail group" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold tracking-tight md:text-2xl">
+                  <summary data-ripple className="l-row flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold tracking-tight md:text-2xl">
                     {it.title}
                     <span className="l-plus" aria-hidden="true" />
                   </summary>

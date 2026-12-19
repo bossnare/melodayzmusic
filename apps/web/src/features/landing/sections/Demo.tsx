@@ -69,7 +69,7 @@ export function Demo() {
                     data-ripple
                     aria-pressed={country === c}
                     onClick={() => setCountry(c)}
-                    className="l-chip rounded-full px-4 py-2 text-[13px] font-semibold"
+                    className="l-chip rounded-full px-3.5 py-2 text-[13px] font-semibold"
                   >
                     {c === 'all' ? t('all') : p(`countries.${c}`)}
                   </button>
@@ -95,14 +95,14 @@ export function Demo() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={spring}
-                    className={`flex items-center gap-3.5 rounded-2xl px-2 py-2.5 transition-colors ${i === 0 ? 'bg-[rgb(255_255_255/0.08)]' : ''}`}
+                    className={`flex items-center gap-3.5 rounded-md px-2 py-2.5 transition-colors ${i === 0 ? 'bg-[rgb(255_255_255/0.08)]' : ''}`}
                   >
-                    <span className="size-12 shrink-0 rounded-xl" style={{ background: grad(r.from, r.to) }} />
+                    <span className="size-12 shrink-0 rounded-sm" style={{ background: grad(r.from, r.to) }} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-base font-bold tracking-tight">{r.title}</p>
                       <p className="hero-muted truncate text-[13px]">{p('artist')} · {p(`countries.${r.country}`)}</p>
                     </div>
-                    <span className="l-soon hidden sm:inline">{r.license}</span>
+                    <span className="l-tag hidden sm:inline">{r.license}</span>
                     <div className="flex h-[26px] w-[34px] items-end gap-[3px]" aria-hidden="true">
                       {[0.55, 0.91, 0.79, 1.03, 0.67].map((k, b) => (
                         <span

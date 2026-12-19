@@ -8,6 +8,7 @@ import { MelodayzMusic } from '@/components/branding/logo';
 import { Button } from '@/components/ui/button';
 import { LocaleSwitcher } from '@/components/i18n/LocaleSwitcher';
 import { HumWaves } from '@/components/hum/HumWaves';
+import { LiveNow } from './LiveNow';
 import { Showcase } from './Showcase';
 import { TRACKS } from './tracks';
 import { useShowcase } from './use-showcase';
@@ -45,7 +46,7 @@ export function Hero({ onStart, isPending = false }: HeroProps) {
           <MelodayzMusic />
           <div className="flex items-center gap-3">
             <LocaleSwitcher className="hidden md:inline-flex" />
-            <Link href="/auth/login" className="hero-ghost rounded-full px-4 py-1.5 text-sm font-semibold md:px-5 md:py-2">
+            <Link href="/auth/login" className="hero-ghost rounded-md px-4 py-1.5 text-sm font-semibold md:px-5 md:py-2">
               {t('login')}
             </Link>
           </div>
@@ -53,9 +54,9 @@ export function Hero({ onStart, isPending = false }: HeroProps) {
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 pb-14 md:px-10 lg:grid-cols-[1.1fr_0.9fr]">
           <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-start gap-7">
-            <motion.span variants={rise} className="hero-badge hero-muted inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium">
-              <i className="size-1.5 rounded-full" /> {t('badge')}
-            </motion.span>
+            <motion.div variants={rise}>
+              <LiveNow />
+            </motion.div>
 
             <motion.h1 variants={rise} className="text-[clamp(2.6rem,6.2vw,5.25rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
               {t('titleLead')} <span className="hero-dim block">{t('titleDim')}</span>
@@ -67,14 +68,18 @@ export function Hero({ onStart, isPending = false }: HeroProps) {
               <Button onClick={onStart} disabled={isPending} size="lg" className="hero-cta hum-hover h-12 min-w-52 rounded-full px-7 text-base font-bold">
                 {isPending ? <Loader2Icon className="size-5 animate-spin" aria-hidden="true" /> : t('start')}
               </Button>
-              <a href="#fonctionnalites" className="hero-secondary hum-hover inline-flex h-12 items-center rounded-full px-6 text-base font-semibold">
+              <a href="#fonctionnalites" className="hero-secondary hum-hover inline-flex h-12 items-center rounded-md px-6 text-base font-semibold">
                 {t('discover')}
               </a>
             </motion.div>
 
+            <motion.p variants={rise} className="hero-muted -mt-3 text-sm">
+              {t('badge')}
+            </motion.p>
+
             <motion.ul variants={rise} className="flex flex-wrap gap-2 pt-1">
               {(t.raw('chips') as string[]).map((f) => (
-                <li key={f} className="hero-chip rounded-full px-3.5 py-1.5 text-xs font-medium">{f}</li>
+                <li key={f} className="hero-chip rounded-sm px-3 py-1.5 text-xs font-medium">{f}</li>
               ))}
             </motion.ul>
           </motion.div>

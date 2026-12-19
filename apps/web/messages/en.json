@@ -14,7 +14,26 @@
         "Playlists by time of day",
         "Listen together"
       ],
-      "credit": "Tracks provided by Jamendo · Creative Commons license shown for every track"
+      "credit": "Tracks provided by Jamendo · Creative Commons license shown for every track",
+      "now": {
+        "label": "Right now",
+        "morning": {
+          "name": "Morning",
+          "mood": "Gentle"
+        },
+        "afternoon": {
+          "name": "Afternoon",
+          "mood": "Energetic"
+        },
+        "evening": {
+          "name": "Evening",
+          "mood": "Calm"
+        },
+        "night": {
+          "name": "Night",
+          "mood": "Deep"
+        }
+      }
     },
     "player": {
       "artist": "Independent artist",

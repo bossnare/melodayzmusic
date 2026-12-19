@@ -13,7 +13,7 @@ export function LocaleSwitcher({ className = '' }: { className?: string }) {
   const [pending, start] = useTransition();
 
   return (
-    <div role="group" aria-label={t('label')} className={`hero-ghost rounded-full p-0.5 text-xs font-semibold ${className}`}>
+    <div role="group" aria-label={t('label')} className={`hero-ghost rounded-sm p-0.5 text-xs font-semibold ${className}`}>
       {LOCALES.map((l) => (
         <button
           key={l}
@@ -27,7 +27,7 @@ export function LocaleSwitcher({ className = '' }: { className?: string }) {
               router.refresh();
             })
           }
-          className="rounded-full px-3 py-1.5 text-[var(--h-muted)] transition-colors aria-pressed:bg-[var(--h-ink)] aria-pressed:text-[var(--h-bg)]"
+          className="rounded-[calc(var(--r-sm)-2px)] px-3 py-1.5 text-[var(--h-muted)] transition-colors aria-pressed:bg-[var(--h-ink)] aria-pressed:text-[var(--h-bg)]"
         >
           {l.toUpperCase()}
         </button>
