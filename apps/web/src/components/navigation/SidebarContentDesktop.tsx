@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useUser } from '@/api/user.api';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useActivePath } from '@/hooks/useActivePath';
-import { useLoadingPath } from '@/hooks/useLoadingPath';
-import { cn } from '@/lib/utils';
-import { Settings2 } from 'lucide-react';
-import { MotionButton } from '../motions/motionButton';
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { Separator } from '../ui/separator';
-import { Tabs } from './Tab';
-import { navLabels } from './labels/navigation.link';
-import { getInitials } from '@/utils/get-name.strings';
+import { useUser } from "@/api/user.api";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useActivePath } from "@/hooks/useActivePath";
+import { useLoadingPath } from "@/hooks/useLoadingPath";
+import { cn } from "@/lib/utils";
+import { Settings2 } from "lucide-react";
+import { MotionButton } from "../motions/motionButton";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Separator } from "../ui/separator";
+import { Tabs } from "./Tab";
+import { navLabels } from "./labels/navigation.link";
+import { getInitials } from "@/utils/get-name.strings";
 
 const SidebarContentDesktop = () => {
-  const href = '/dashboard/profile';
+  const href = "/dashboard/profile";
   const { data: user, isPending: isFetchingMe } = useUser();
   const isActive = useActivePath(href);
   const { isPending, handleClickTab } = useLoadingPath(href);
@@ -29,8 +29,8 @@ const SidebarContentDesktop = () => {
           <div className="relative">
             <Avatar
               className={cn(
-                isActive ? 'ring-primary' : 'ring-muted',
-                'size-10 border border-current/50 ring-2 -ring-offset-4'
+                isActive ? "ring-primary" : "ring-muted",
+                "size-10 border border-current/50 ring-2 -ring-offset-4",
               )}
             >
               <AvatarImage
@@ -39,7 +39,7 @@ const SidebarContentDesktop = () => {
                 src="/img/profil/pp_fallback.png"
               />
               <AvatarFallback>
-                {getInitials(user?.pseudo) || 'U'}
+                {getInitials(user?.pseudo) || "U"}
               </AvatarFallback>
             </Avatar>
             {isPending && (
@@ -55,10 +55,10 @@ const SidebarContentDesktop = () => {
             ) : (
               <>
                 <span className="text-base font-semibold capitalize truncate line-clamp-1">
-                  {user?.pseudo || 'Utilisateur(e)'}
+                  {user?.pseudo || "Utilisateur(e)"}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  @{user?.username || 'utilisateur'}
+                  @{user?.username || "utilisateur"}
                 </span>
               </>
             )}
@@ -72,7 +72,7 @@ const SidebarContentDesktop = () => {
       <ul className="mt-4 flex w-full flex-col gap-1">
         {navLabels.map((tab) => (
           <li key={tab.id}>
-            {tab.label === 'Moi' || tab.label === 'create' ? null : (
+            {tab.label === "Moi" || tab.label === "create" ? null : (
               <Tabs href={tab.href} Icon={tab.icon} label={tab.label} />
             )}
           </li>

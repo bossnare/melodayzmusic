@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import type { BaseProps } from '@/types/base.interface';
-import { useEffect, useRef } from 'react';
-import Scrollbar from 'smooth-scrollbar';
+import type { BaseProps } from "@/types/base.interface";
+import { useEffect, useRef } from "react";
+import Scrollbar from "smooth-scrollbar";
 
 const SmoothScrollLayout = ({ children }: BaseProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -24,7 +24,7 @@ const SmoothScrollLayout = ({ children }: BaseProps) => {
 
   return (
     <div
-      style={{ WebkitOverflowScrolling: 'touch' }}
+      style={{ WebkitOverflowScrolling: "touch" }}
       ref={scrollRef}
       id="main-scroll"
       className="overflow-auto h-dvh scrollbar-none touch-pan-y"

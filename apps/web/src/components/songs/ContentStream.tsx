@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
 // import api from '@/libs/api';
-import { useUser } from '@/api/user.api';
-import { type SongInterface as Song } from '@/types/songs/song.interface';
-import { getNameRoots } from '@/utils/get-name.strings';
-import AlbumStream from './ui/AlbumStream';
-import { MemoAlbumCard, MemoVibeCard } from './ui/SongCard';
-import TopArtist from './ui/TopArtist';
-import VibeStream from './ui/VibeStream';
+import { useUser } from "@/api/user.api";
+import { type SongInterface as Song } from "@/types/songs/song.interface";
+import { getNameRoots } from "@/utils/get-name.strings";
+import AlbumStream from "./ui/AlbumStream";
+import { MemoAlbumCard, MemoVibeCard } from "./ui/SongCard";
+import TopArtist from "./ui/TopArtist";
+import VibeStream from "./ui/VibeStream";
 
 type Props = { songs: Song[] };
 

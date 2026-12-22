@@ -1,7 +1,7 @@
-import { type BaseProps } from '@/types/base.interface';
-import { AnimatePresence, motion, type MotionProps } from 'motion/react';
-import { Tagline } from '../branding/tagline';
-import { Overlay } from '@/components/motions/Overlay';
+import { type BaseProps } from "@/types/base.interface";
+import { AnimatePresence, motion, type MotionProps } from "motion/react";
+import { Tagline } from "../branding/tagline";
+import { Overlay } from "@/components/motions/Overlay";
 
 const StepCardWrapper = ({
   key,
@@ -18,7 +18,7 @@ const StepCardWrapper = ({
         initial={initial}
         animate={{ x: 0, opacity: 1 }}
         exit={exit}
-        transition={{ type: 'spring', stiffness: 200, damping: 25, mass: 1.2 }}
+        transition={{ type: "spring", stiffness: 200, damping: 25, mass: 1.2 }}
       >
         {children}
       </motion.div>

@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { providerLabels } from '../navigation/labels/label.provider';
-import { Button } from '../ui/button';
-import Image from 'next/image';
-import { signIn } from 'next-auth/react';
-import { useState } from 'react';
+import { providerLabels } from "../navigation/labels/label.provider";
+import { Button } from "../ui/button";
+import Image from "next/image";
+import { signIn } from "next-auth/react";
+import { useState } from "react";
 
 interface ProviderProps {
-  size?: 'lg' | 'xl';
+  size?: "lg" | "xl";
 }
 
-export function Provider({ size = 'lg' }: ProviderProps) {
+export function Provider({ size = "lg" }: ProviderProps) {
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
 
@@ -18,14 +18,14 @@ export function Provider({ size = 'lg' }: ProviderProps) {
     try {
       setIsPending(true);
       const res = await signIn(providerName, {
-        callbackUrl: '/dashboard',
+        callbackUrl: "/dashboard",
         redirect: false,
       });
       if (res?.error) {
         setError(res.error);
       }
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      setError("Something went wrong. Please try again.");
     } finally {
       setIsPending(false);
     }
@@ -41,13 +41,13 @@ export function Provider({ size = 'lg' }: ProviderProps) {
           <Button
             disabled={isPending}
             onClick={() => handleClick(provider.name)}
-            className={`w-full rounded-full ${size === 'xl' ? 'h-11' : ''}
+            className={`w-full rounded-full ${size === "xl" ? "h-11" : ""}
             active:brightness-50 
             md:w-auto`}
             size="lg"
             variant="outline"
           >
-            {provider.label === 'Google' || provider.label === 'Spotify' ? (
+            {provider.label === "Google" || provider.label === "Spotify" ? (
               <Image
                 src={provider.icon as string}
                 alt={provider.label}

@@ -1,4 +1,4 @@
-import { usePathname } from 'next/navigation';
+import { usePathname } from "next/navigation";
 
 export function useActivePath(href: string) {
   const pathname = usePathname();

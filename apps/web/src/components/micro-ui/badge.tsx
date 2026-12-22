@@ -1,5 +1,5 @@
-import { ROLE } from '@/constants/constants';
-import { Badge, Headphones, Gamepad2, Music3 } from 'lucide-react';
+import { ROLE } from "@/constants/constants";
+import { Badge, Headphones, Gamepad2, Music3 } from "lucide-react";
 
 type UserBadgeType = {
   userRole?: string;

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Overlay } from '@/components/motions/Overlay';
+import { Overlay } from "@/components/motions/Overlay";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,28 +11,28 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { LogOut, Settings2 } from 'lucide-react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { Logo } from '../branding/logo';
-import { Avatar } from '../ui/avatar';
-import { Separator } from '../ui/separator';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { LogOut, Settings2 } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { Logo } from "../branding/logo";
+import { Avatar } from "../ui/avatar";
+import { Separator } from "../ui/separator";
 import {
   SheetContent,
   SheetDescription,
   SheetFooter,
   SheetTitle,
-} from '../ui/sheet';
-import { SidebarContentDesktop } from './SidebarContentDesktop';
-import { Wrapper } from '@/components/motions/wrapper/wrapper';
-import { getInitials } from '@/utils/get-name.strings';
-import { useUser } from '@/api/user.api';
-import { UserBadge } from '../micro-ui/badge';
-import { ROLE } from '@/constants/constants';
+} from "../ui/sheet";
+import { SidebarContentDesktop } from "./SidebarContentDesktop";
+import { Wrapper } from "@/components/motions/wrapper/wrapper";
+import { getInitials } from "@/utils/get-name.strings";
+import { useUser } from "@/api/user.api";
+import { UserBadge } from "../micro-ui/badge";
+import { ROLE } from "@/constants/constants";
 
 export const Sidebar = () => {
   const router = useRouter();
@@ -46,9 +46,9 @@ export const Sidebar = () => {
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
-      localStorage.removeItem('access_token');
-      sessionStorage.removeItem('ignore_otp');
-      startTransition(() => router.replace('/auth/login'));
+      localStorage.removeItem("access_token");
+      sessionStorage.removeItem("ignore_otp");
+      startTransition(() => router.replace("/auth/login"));
     }, 2500);
   };
 
@@ -65,7 +65,7 @@ export const Sidebar = () => {
             <Image
               className="w-8 drop-shadow-md dark:invert"
               alt="MelodayzMusic"
-              src={'/icons/icon_x32.svg'}
+              src={"/icons/icon_x32.svg"}
               loading="lazy"
               width={1000}
               height={1000}
@@ -98,7 +98,7 @@ export const Sidebar = () => {
                     <Skeleton className="rounded-full size-full bg-foreground/30" />
                   ) : (
                     <div className="flex items-center justify-center text-lg font-black size-full text-muted-foreground bg-muted font-montserrat">
-                      {getInitials(user?.pseudo) || 'U'}
+                      {getInitials(user?.pseudo) || "U"}
                     </div>
                   )}
                 </Avatar>
@@ -114,14 +114,14 @@ export const Sidebar = () => {
               ) : (
                 <div className="inline-flex flex-col cursor-pointer active:bg-muted lg:hover:bg-muted/50">
                   <span className="flex flex-wrap items-center gap-2 text-lg font-bold capitalize font-montserrat text-foreground">
-                    {user?.pseudo || 'Utilisateur(e)'}{' '}
+                    {user?.pseudo || "Utilisateur(e)"}{" "}
                     <UserBadge userRole={user?.role} />
                   </span>
                   <span className="text-[14px] text-muted-foreground truncate line-clamp-1">
-                    @{user?.username || 'utilisateur'} -{' '}
+                    @{user?.username || "utilisateur"} -{" "}
                     {user?.role === USER
-                      ? 'Fan'
-                      : user?.role?.toLocaleUpperCase() || 'Fan'}
+                      ? "Fan"
+                      : user?.role?.toLocaleUpperCase() || "Fan"}
                   </span>
                 </div>
               )}

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 const MelodayzMusic = () => {
   return (
@@ -30,7 +30,7 @@ const Logo = ({ onClick }: { onClick?: () => void }) => {
         <Image
           className="w-8 drop-shadow-md dark:invert"
           alt="MelodayzMusic"
-          src={'/icons/icon_x32.svg'}
+          src={"/icons/icon_x32.svg"}
           loading="lazy"
           width={1000}
           height={1000}

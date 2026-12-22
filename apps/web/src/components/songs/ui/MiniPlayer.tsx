@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   HeartIcon,
@@ -6,17 +6,17 @@ import {
   PlayIcon,
   SkipBackIcon,
   SkipForwardIcon,
-} from '@phosphor-icons/react/dist/ssr';
-import { ChevronUp } from 'lucide-react';
+} from "@phosphor-icons/react/dist/ssr";
+import { ChevronUp } from "lucide-react";
 
-import { MotionButton } from '@/components/motions/motionButton';
-import { useToggle } from '@/hooks/use-toggle';
-import Image from 'next/image';
-import { useCurrentSong } from '@/hooks/songs/use-current-song';
-import { usePlayer } from '@/context/playerContext';
-import { useAudioStore } from '@/store/audioStore';
-import { PlayerSlider } from './player-slider';
-import { motion, AnimatePresence } from 'motion/react';
+import { MotionButton } from "@/components/motions/motionButton";
+import { useToggle } from "@/hooks/use-toggle";
+import Image from "next/image";
+import { useCurrentSong } from "@/hooks/songs/use-current-song";
+import { usePlayer } from "@/context/playerContext";
+import { useAudioStore } from "@/store/audioStore";
+import { PlayerSlider } from "./player-slider";
+import { motion, AnimatePresence } from "motion/react";
 
 const MiniPlayer = () => {
   const { value: isFavorite, toggle } = useToggle();
@@ -35,7 +35,7 @@ const MiniPlayer = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              type: 'spring',
+              type: "spring",
               stiffness: 500,
               damping: 50,
               mass: 1.2,
@@ -58,7 +58,7 @@ const MiniPlayer = () => {
       >
         <div className="overflow-hidden rounded-lg w-25 h-23 aspect-square active:opacity-80">
           <Image
-            src={cover || '/img/fallback/player_cover_fallback.png'}
+            src={cover || "/img/fallback/player_cover_fallback.png"}
             alt="coverImage"
             className="object-cover size-full"
             height={1000}
@@ -95,22 +95,22 @@ const MiniPlayer = () => {
         {!currentSong ? (
           <div className="flex items-center justify-center *:text-muted-foreground w-full space-x-4">
             <MotionButton disabled={true}>
-              <SkipBackIcon weight={'fill'} className="size-7" />
+              <SkipBackIcon weight={"fill"} className="size-7" />
             </MotionButton>
             <MotionButton
               disabled={true}
               className="shadow-xs bg-muted-foreground/40"
             >
-              <PlayIcon weight={'fill'} className="size-8" />
+              <PlayIcon weight={"fill"} className="size-8" />
             </MotionButton>
             <MotionButton disabled={true}>
-              <SkipForwardIcon weight={'fill'} className="size-7" />
+              <SkipForwardIcon weight={"fill"} className="size-7" />
             </MotionButton>
           </div>
         ) : (
           <div className="flex items-center justify-center *:text-foreground w-full space-x-4">
             <MotionButton>
-              <SkipBackIcon weight={'fill'} className="size-7" />
+              <SkipBackIcon weight={"fill"} className="size-7" />
             </MotionButton>
             <MotionButton
               className="shadow-xs bg-muted-foreground/40"
@@ -120,13 +120,13 @@ const MiniPlayer = () => {
               }}
             >
               {isPlaying ? (
-                <PauseIcon weight={'fill'} className="size-8" />
+                <PauseIcon weight={"fill"} className="size-8" />
               ) : (
-                <PlayIcon weight={'fill'} className="size-8" />
+                <PlayIcon weight={"fill"} className="size-8" />
               )}
             </MotionButton>
             <MotionButton>
-              <SkipForwardIcon weight={'fill'} className="size-7" />
+              <SkipForwardIcon weight={"fill"} className="size-7" />
             </MotionButton>
           </div>
         )}

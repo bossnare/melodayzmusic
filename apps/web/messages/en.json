@@ -56,11 +56,7 @@
       "mood": {
         "title": "The mood slider",
         "text": "From calm to energetic in one gesture. The selection adapts smoothly.",
-        "labels": [
-          "Calm",
-          "Balanced",
-          "Energetic"
-        ]
+        "labels": ["Calm", "Balanced", "Energetic"]
       },
       "countries": {
         "title": "Browse by country",
@@ -83,11 +79,7 @@
       "time": {
         "title": "The right sound at the right time",
         "text": "Morning, afternoon, evening: the selection follows your day.",
-        "slots": [
-          "Morning",
-          "Afternoon",
-          "Evening"
-        ]
+        "slots": ["Morning", "Afternoon", "Evening"]
       },
       "share": {
         "title": "Together, in rhythm",
@@ -115,11 +107,7 @@
       "title": "Try the mood slider.",
       "text": "Move the slider, pick a country: the selection adapts smoothly.",
       "mood": "Mood",
-      "steps": [
-        "Calm",
-        "Balanced",
-        "Energetic"
-      ],
+      "steps": ["Calm", "Balanced", "Energetic"],
       "country": "Country",
       "all": "All",
       "selection": "Selection",
@@ -127,11 +115,7 @@
     },
     "legal": {
       "eyebrow": "Free and legal",
-      "words": [
-        "Free.",
-        "Legal.",
-        "Transparent."
-      ],
+      "words": ["Free.", "Legal.", "Transparent."],
       "items": [
         {
           "title": "No subscription",

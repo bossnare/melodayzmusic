@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useAudioStore } from '@/store/audioStore';
-import { useEffect } from 'react';
+import { useAudioStore } from "@/store/audioStore";
+import { useEffect } from "react";
 
 function HandleEndedSong() {
   const { setIsPlaying } = useAudioStore();
@@ -12,12 +12,12 @@ function HandleEndedSong() {
 
     if (!audio) return;
 
-    audio.addEventListener('ended', () => {
+    audio.addEventListener("ended", () => {
       setIsPlaying(false);
     });
 
     return () => {
-      audio.removeEventListener('ended', () => {
+      audio.removeEventListener("ended", () => {
         setIsPlaying(false);
       });
     };

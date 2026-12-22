@@ -1,4 +1,4 @@
-import jwtDecode from 'jwt-decode';
+import jwtDecode from "jwt-decode";
 
 // temporaire
 interface Payload {
@@ -9,7 +9,7 @@ interface Payload {
 }
 
 export function isValidToken(token: string) {
-  if (token && token.includes('.')) {
+  if (token && token.includes(".")) {
     // if you aren't use jwtDecode lib
     // const payload = JSON.parse(atob(token.split('.')[1]))
     const payload = jwtDecode<Payload>(token);

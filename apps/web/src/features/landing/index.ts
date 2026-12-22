@@ -1,2 +1,2 @@
-export { Landing } from './Landing';
-export { Hero } from './hero/Hero';
+export { Landing } from "./Landing";
+export { Hero } from "./hero/Hero";

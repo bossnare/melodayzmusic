@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { cn } from '@/lib/utils';
-import { Button } from '../ui/button';
-import { useLoadingPath } from '@/hooks/useLoadingPath';
-import { MelodayzMusic } from '../branding/logo';
-import { ArrowLeft } from 'lucide-react';
-import { MotionButton } from '../motions/motionButton';
-import { useRouter } from 'next/navigation';
-import { ModeToggle } from '../themes/mode-toggle';
-import { Encouragement } from './StepNavigation';
-import { Spinner } from '../ui/spinner';
-import { handleWait } from '@/utils/handle-wait';
+import { cn } from "@/lib/utils";
+import { Button } from "../ui/button";
+import { useLoadingPath } from "@/hooks/useLoadingPath";
+import { MelodayzMusic } from "../branding/logo";
+import { ArrowLeft } from "lucide-react";
+import { MotionButton } from "../motions/motionButton";
+import { useRouter } from "next/navigation";
+import { ModeToggle } from "../themes/mode-toggle";
+import { Encouragement } from "./StepNavigation";
+import { Spinner } from "../ui/spinner";
+import { handleWait } from "@/utils/handle-wait";
 
 const AuthHeaderSwitch = ({
   href,
@@ -19,9 +19,9 @@ const AuthHeaderSwitch = ({
   dir,
 }: {
   href?: string;
-  type: 'login' | 'register' | 'back';
+  type: "login" | "register" | "back";
   step?: number;
-  dir?: 'prev' | 'next';
+  dir?: "prev" | "next";
 }) => {
   const { isPending, handleClickTab } = useLoadingPath(href);
   const router = useRouter();
@@ -29,10 +29,10 @@ const AuthHeaderSwitch = ({
   return (
     <nav
       className={cn(
-        'flex items-center justify-between w-full gap-12 lg:gap-0 py-1.5 lg:py-2 bg-background-layer dark:md:bg-transparent px-2 md:px-5 lg:px-4'
+        "flex items-center justify-between w-full gap-12 lg:gap-0 py-1.5 lg:py-2 bg-background-layer dark:md:bg-transparent px-2 md:px-5 lg:px-4",
       )}
     >
-      {type === 'login' && (
+      {type === "login" && (
         <>
           <b className="text-sm font-medium font-montserrat">
             Vos vibes n&apos;attendent que vous.
@@ -48,25 +48,25 @@ const AuthHeaderSwitch = ({
             variant="ghost"
             size="lg"
             className={cn(
-              'rounded-full font-montserrat font-bold border-[1.5px] border-input'
+              "rounded-full font-montserrat font-bold border-[1.5px] border-input",
             )}
           >
             {isPending && (
               <Spinner className="size-5 lg:size-6 text-foreground" />
             )}
-            {isPending ? 'Un instant...' : 'Créer un compte'}
+            {isPending ? "Un instant..." : "Créer un compte"}
           </Button>
         </>
       )}
 
-      {type === 'register' && (
+      {type === "register" && (
         <>
           <div className="lg:w-[20%] lg:flex justify-start">
             <MelodayzMusic />
           </div>
           <Encouragement
             step={step ?? 0}
-            dir={dir ?? 'prev'}
+            dir={dir ?? "prev"}
             className="hidden lg:block"
           />
           <div className="lg:w-[20%] lg:flex justify-end">
@@ -76,20 +76,20 @@ const AuthHeaderSwitch = ({
               variant="ghost"
               size="lg"
               className={cn(
-                step && step > 1 && 'opacity-0 pointer-events-none',
-                'rounded-full font-montserrat font-bold border-[1.5px] border-input'
+                step && step > 1 && "opacity-0 pointer-events-none",
+                "rounded-full font-montserrat font-bold border-[1.5px] border-input",
               )}
             >
               {isPending && (
                 <Spinner className="size-5 lg:size-6 text-foreground" />
               )}
-              {isPending ? 'Un instant...' : 'Déjà inscrit'}
+              {isPending ? "Un instant..." : "Déjà inscrit"}
             </Button>
           </div>
         </>
       )}
 
-      {type === 'back' && (
+      {type === "back" && (
         <>
           <MotionButton
             className="hover:text-muted-foreground active:text-muted-foreground"

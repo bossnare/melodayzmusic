@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from '@/components/ui/input-otp';
-import { Spinner } from '@/components/ui/spinner';
-import api from '@/lib/api';
-import { REGEXP_ONLY_DIGITS_AND_CHARS } from 'input-otp';
-import { useState } from 'react';
-import { MelodayzMusic } from '../branding/logo';
-import { Tagline } from '../branding/tagline';
-import { Dialog, DialogOverlay } from '../ui/dialog';
-import { AuthCtaButton } from './AuthCtaButton';
+} from "@/components/ui/input-otp";
+import { Spinner } from "@/components/ui/spinner";
+import api from "@/lib/api";
+import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+import { useState } from "react";
+import { MelodayzMusic } from "../branding/logo";
+import { Tagline } from "../branding/tagline";
+import { Dialog, DialogOverlay } from "../ui/dialog";
+import { AuthCtaButton } from "./AuthCtaButton";
 
 export function InputOTPPattern() {
   return (
@@ -50,13 +50,13 @@ function OtpOverlay({
     setTimeout(() => {
       setOpen(false);
       setIsLoading(false);
-      sessionStorage.setItem('ignore_otp', 'true');
+      sessionStorage.setItem("ignore_otp", "true");
     }, 1000);
   };
 
   const handleGenerateOtp = async () => {
     try {
-      const res = await api.post('/auth/send-otp', { email });
+      const res = await api.post("/auth/send-otp", { email });
       console.log(res.data);
     } catch (error) {
       console.log(error);
@@ -75,16 +75,16 @@ function OtpOverlay({
           </h2>
           <p className="text-center text-muted-foreground">
             Pour confirmer que cette adresse t&apos;appartient, nous
-            t&apos;avons envoyé un code à 6 chiffres à ton adresse e-mail{' '}
+            t&apos;avons envoyé un code à 6 chiffres à ton adresse e-mail{" "}
             <span className="tracking-wide text-foreground/90 md:text-sm">
-              {email === '' ? (
+              {email === "" ? (
                 <div className="flex justify-center w-full">
                   <Spinner className="size-4 text-muted-foreground" />
                 </div>
               ) : (
                 email
               )}
-            </span>{' '}
+            </span>{" "}
           </p>
           <InputOTPPattern />
           <div className="w-full md:w-[50%] text-center space-y-3">
@@ -101,18 +101,18 @@ function OtpOverlay({
               ) : (
                 "Ignorer pour l'instant"
               )}
-            </Button>{' '}
+            </Button>{" "}
           </div>
           <div className="flex flex-col items-center gap-2 text-sm font-montserrat md:flex-row md:gap-1">
             <span>Pas encore reçu ?</span>
             <Button
-              disabled={email === ''}
+              disabled={email === ""}
               onClick={handleGenerateOtp}
               variant="link"
               className="h-auto p-0 text-ring"
             >
               Renvoyer le code
-            </Button>{' '}
+            </Button>{" "}
           </div>
         </div>
 

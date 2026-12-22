@@ -1,21 +1,21 @@
-import { MotionButton } from '@/components/motions/motionButton';
-import { cn } from '@/lib/utils';
+import { MotionButton } from "@/components/motions/motionButton";
+import { cn } from "@/lib/utils";
 import {
   ChevronLeft,
   Smile,
   HeartHandshake,
   Flame,
   Sparkles,
-} from 'lucide-react';
-import { Progress } from '../ui/progress';
-import { StepCardWrapper } from './AuthWrapper';
+} from "lucide-react";
+import { Progress } from "../ui/progress";
+import { StepCardWrapper } from "./AuthWrapper";
 
 export const totalSteps = 5;
 export const encouragements = [
-  'Crée ton compte et rejoins le groove',
-  'Trop bien, on continue',
-  'Encore un petit effort',
-  'Tu y es presque',
+  "Crée ton compte et rejoins le groove",
+  "Trop bien, on continue",
+  "Encore un petit effort",
+  "Tu y es presque",
 ];
 export const encouragementIcons = [
   <Smile key="1" />,
@@ -30,15 +30,15 @@ export function Encouragement({
   className,
 }: {
   step: number;
-  dir: 'prev' | 'next';
+  dir: "prev" | "next";
   className?: string;
 }) {
   return (
     <StepCardWrapper
       key={step}
-      initial={{ x: dir === 'prev' ? 100 : -100, opacity: 0 }}
-      exit={{ x: dir === 'prev' ? -100 : 100, opacity: 0 }}
-      className={cn('!w-auto', className)}
+      initial={{ x: dir === "prev" ? 100 : -100, opacity: 0 }}
+      exit={{ x: dir === "prev" ? -100 : 100, opacity: 0 }}
+      className={cn("!w-auto", className)}
     >
       <h3 className="text-base *:size-4 flex items-center gap-1 font-medium text-foreground/80">
         {encouragements[step - 1]} {encouragementIcons[step - 1]}
@@ -55,8 +55,8 @@ export const StepNavigation = ({
 }: {
   step: number;
   setStep: React.Dispatch<React.SetStateAction<number>>;
-  setDir: React.Dispatch<React.SetStateAction<'prev' | 'next'>>;
-  dir: 'prev' | 'next';
+  setDir: React.Dispatch<React.SetStateAction<"prev" | "next">>;
+  dir: "prev" | "next";
 }) => {
   return (
     <nav className="flex flex-col items-center justify-center pb-3 gap-2">
@@ -71,11 +71,11 @@ export const StepNavigation = ({
           <MotionButton
             onClick={() => {
               setStep(step - 1);
-              setDir('prev');
+              setDir("prev");
             }}
             className={cn(
-              step <= 1 && 'opacity-0 pointer-events-none',
-              'text-muted-foreground hover:text-foreground p-3'
+              step <= 1 && "opacity-0 pointer-events-none",
+              "text-muted-foreground hover:text-foreground p-3",
             )}
           >
             <ChevronLeft className="size-8" />

@@ -1,11 +1,11 @@
-import ChevronControl from './ChevronControl';
-import SoftFade from './SoftFade';
-import { type AlbumProps } from '@/types/songs/stream.interface';
-import { useEmblaProgress } from '@/hooks/useEmblaProgress';
+import ChevronControl from "./ChevronControl";
+import SoftFade from "./SoftFade";
+import { type AlbumProps } from "@/types/songs/stream.interface";
+import { useEmblaProgress } from "@/hooks/useEmblaProgress";
 
 const AlbumStream = ({ children }: AlbumProps) => {
   const { emblaRef, showFadeStart, showFadeEnd, scrollPrev, scrollNext } =
-    useEmblaProgress(true, 2, 0.6, 'start', true);
+    useEmblaProgress(true, 2, 0.6, "start", true);
 
   return (
     <section>

@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { ChevronDownIcon, CakeIcon } from 'lucide-react';
+import * as React from "react";
+import { ChevronDownIcon, CakeIcon } from "lucide-react";
 
-import { Button } from '@/components/ui/button';
-import { Calendar } from '@/components/ui/calendar';
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/ui/popover';
+} from "@/components/ui/popover";
 
 export function DatePicker({
   value,
@@ -37,7 +37,7 @@ export function DatePicker({
             className="w-48 flex gap-1 font-normal"
           >
             <CakeIcon />
-            {value ? new Date(value).toLocaleDateString() : 'Selectionner'}
+            {value ? new Date(value).toLocaleDateString() : "Selectionner"}
             <ChevronDownIcon className="ml-auto" />
           </Button>
         </PopoverTrigger>
@@ -48,7 +48,7 @@ export function DatePicker({
             captionLayout="dropdown"
             onSelect={(date) => {
               const formattedDate =
-                date && new Date(date).toLocaleDateString('en-CA');
+                date && new Date(date).toLocaleDateString("en-CA");
               onChangeAction?.(formattedDate);
               console.log(value);
               setDate(date);

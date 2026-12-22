@@ -1,6 +1,6 @@
-import { fetcher } from '@/lib/fetcher';
-import { type UserInterface } from '@/types/users/user.interface';
-import { useCallback, useState } from 'react';
+import { fetcher } from "@/lib/fetcher";
+import { type UserInterface } from "@/types/users/user.interface";
+import { useCallback, useState } from "react";
 
 export const useUser = () => {
   const [user, setUser] = useState<UserInterface | null>(null);
@@ -9,7 +9,7 @@ export const useUser = () => {
   const fetchMe = useCallback(async () => {
     try {
       setIsFetchingMe(true);
-      const user = await fetcher('/auth/me');
+      const user = await fetcher("/auth/me");
       setUser(user);
     } catch (e) {
       console.log(e);

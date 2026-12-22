@@ -1,8 +1,8 @@
-import { createContext, useState, useEffect } from 'react';
+import { createContext, useState, useEffect } from "react";
 // import { useNavigate } from 'react-router-dom';
-import { useCallback } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import jwtDecode from 'jwt-decode';
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import jwtDecode from "jwt-decode";
 
 export const AuthContext = createContext({});
 
@@ -15,7 +15,7 @@ const AuthProvider = ({ children }: any) => {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
     if (token) {
       setIsAuthenticated(true);
       setUserToken(token);
@@ -35,7 +35,7 @@ const AuthProvider = ({ children }: any) => {
 
     setIsAuthenticated(true);
     //maka ilay token voaforona
-    localStorage.setItem('token', newUserToken);
+    localStorage.setItem("token", newUserToken);
   }, []);
 
   const logout = () => {
@@ -45,7 +45,7 @@ const AuthProvider = ({ children }: any) => {
     setTimeout(() => {
       // hanaovana remove cache rehetra hoan'ny data/query teo aloha ao amin'ny query
       // queryClient.removeQueries(['user', 'songs']);
-      localStorage.removeItem('token');
+      localStorage.removeItem("token");
       setIsAuthenticated(false);
       setAuthLoading(false);
       setUser(null);

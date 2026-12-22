@@ -1,4 +1,4 @@
-import axios, { InternalAxiosRequestConfig, AxiosInstance } from 'axios';
+import axios, { InternalAxiosRequestConfig, AxiosInstance } from "axios";
 
 //creation d'instance axios
 const api: AxiosInstance = axios.create();
@@ -6,17 +6,16 @@ const api: AxiosInstance = axios.create();
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // check if the request is for login
-    const isLogin = config.url?.includes('/auth/login');
+    const isLogin = config.url?.includes("/auth/login");
 
     if (!isLogin) {
       const token =
-        typeof window !== 'undefined'
-          ? localStorage.getItem('access_token')
+        typeof window !== "undefined"
+          ? localStorage.getItem("access_token")
           : null; //apetraka type foana
       // if (token && config.headers) {
-      (
-        config.headers as Record<string, string>
-      ).Authorization = `Bearer ${token}`;
+      (config.headers as Record<string, string>).Authorization =
+        `Bearer ${token}`;
     }
 
     // if use cookies
@@ -30,7 +29,7 @@ api.interceptors.request.use(
   },
   (error: Error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

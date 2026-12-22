@@ -1,4 +1,4 @@
-declare module 'country-flag-emoji' {
+declare module "country-flag-emoji" {
   interface Country {
     code: string;
     emoji: string;
@@ -15,12 +15,12 @@ declare module 'country-flag-emoji' {
 }
 
 // for color thief lib
-declare module 'colorthief' {
+declare module "colorthief" {
   export default class ColorThief {
     getColor(image: HTMLImageElement | HTMLCanvasElement): number[];
     getPalette(
       image: HTMLImageElement | HTMLCanvasElement,
-      number: number
+      number: number,
     ): number[][];
   }
 }

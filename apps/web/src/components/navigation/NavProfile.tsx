@@ -1,6 +1,6 @@
-import { MotionButton } from '@/components/motions/motionButton';
-import { ChevronLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { MotionButton } from "@/components/motions/motionButton";
+import { ChevronLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const NavProfile = () => {
   const router = useRouter();

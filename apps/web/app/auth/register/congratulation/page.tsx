@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { AuthCtaButton } from '@/components/auth/AuthCtaButton';
+import { AuthCtaButton } from "@/components/auth/AuthCtaButton";
 import {
   AuthPageWrapper,
   StepCardWrapper,
-} from '@/components/auth/AuthWrapper';
-import api from '@/lib/api';
-import { AxiosError } from 'axios';
-import { Check, Music, Music2, PartyPopper } from 'lucide-react';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+} from "@/components/auth/AuthWrapper";
+import api from "@/lib/api";
+import { AxiosError } from "axios";
+import { Check, Music, Music2, PartyPopper } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 
 export default function CongratulationPage() {
-  const tempData = JSON.parse(sessionStorage.getItem('tempAuth') || 'null');
+  const tempData = JSON.parse(sessionStorage.getItem("tempAuth") || "null");
   const [isLoading, startTransition] = useTransition();
   const [isPending, setIsPending] = useState(false);
   const router = useRouter();
@@ -28,14 +28,14 @@ export default function CongratulationPage() {
     };
     try {
       setIsPending(true);
-      const res = await api.post('/auth/login', credentials);
+      const res = await api.post("/auth/login", credentials);
       if (res.data.success) {
         // store token
-        localStorage.setItem('access_token', res.data.access_token);
-        sessionStorage.removeItem('tempAuth');
+        localStorage.setItem("access_token", res.data.access_token);
+        sessionStorage.removeItem("tempAuth");
         // redirect to dashboard
         startTransition(() => {
-          router.replace('/dashboard');
+          router.replace("/dashboard");
         });
       }
     } catch (error) {
@@ -73,7 +73,7 @@ export default function CongratulationPage() {
             height={1000}
           />
           <h3 className="flex items-center gap-2 text-2xl font-black">
-            Félicitations !{' '}
+            Félicitations !{" "}
             <span className="p-1 text-[#E7E9EA] rounded-full bg-chart-2">
               <Check className="stroke-[2.5px]" />
             </span>

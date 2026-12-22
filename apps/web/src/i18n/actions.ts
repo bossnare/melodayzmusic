@@ -1,13 +1,13 @@
-'use server';
+"use server";
 
-import { cookies } from 'next/headers';
-import { LOCALE_COOKIE, isLocale } from './config';
+import { cookies } from "next/headers";
+import { LOCALE_COOKIE, isLocale } from "./config";
 
 export async function setLocale(locale: string) {
   if (!isLocale(locale)) return;
   (await cookies()).set(LOCALE_COOKIE, locale, {
-    path: '/',
+    path: "/",
     maxAge: 60 * 60 * 24 * 365,
-    sameSite: 'lax',
+    sameSite: "lax",
   });
 }

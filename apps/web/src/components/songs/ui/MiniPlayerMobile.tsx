@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { MotionButton } from '@/components/motions/motionButton';
-import { Button } from '@/components/ui/button';
-import { usePlayer } from '@/context/playerContext';
-import { useAudioStore } from '@/store/audioStore';
-import { handleWait } from '@/utils/handle-wait';
+import { MotionButton } from "@/components/motions/motionButton";
+import { Button } from "@/components/ui/button";
+import { usePlayer } from "@/context/playerContext";
+import { useAudioStore } from "@/store/audioStore";
+import { handleWait } from "@/utils/handle-wait";
 import {
   PauseIcon,
   PlayIcon,
   SkipForwardIcon,
-} from '@phosphor-icons/react/dist/ssr';
-import { Music } from 'lucide-react';
-import { motion } from 'motion/react';
-import Image from 'next/image';
-import * as React from 'react';
-import { useMemo } from 'react';
-import { PlayerProgress } from './mini-player-progress';
-import { useCurrentSong } from '@/hooks/songs/use-current-song';
+} from "@phosphor-icons/react/dist/ssr";
+import { Music } from "lucide-react";
+import { motion } from "motion/react";
+import Image from "next/image";
+import * as React from "react";
+import { useMemo } from "react";
+import { PlayerProgress } from "./mini-player-progress";
+import { useCurrentSong } from "@/hooks/songs/use-current-song";
 
 const MiniPlayerMobile = () => {
   const { setTrue, dominantColor, secondaryColor } = usePlayer();
@@ -30,9 +30,9 @@ const MiniPlayerMobile = () => {
     return (
       <>
         {isPlaying ? (
-          <PauseIcon weight={'fill'} className="size-6" />
+          <PauseIcon weight={"fill"} className="size-6" />
         ) : (
-          <PlayIcon weight={'fill'} className="size-6" />
+          <PlayIcon weight={"fill"} className="size-6" />
         )}
       </>
     );
@@ -42,7 +42,7 @@ const MiniPlayerMobile = () => {
     <>
       {!currentSong ? (
         <motion.div
-          style={{ boxShadow: '0 -10px 10px -5px rgba(0, 0, 0, 0.06)' }}
+          style={{ boxShadow: "0 -10px 10px -5px rgba(0, 0, 0, 0.06)" }}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           className="fixed z-20 w-[96%] md:w-[70%] md:left-[15%] overflow-hidden rounded-[6.5px] left-[2%] h-15 lg:hidden bottom-[65px] font-montserrat"
@@ -70,17 +70,17 @@ const MiniPlayerMobile = () => {
               <SkipBackIcon weight={'fill'} className="size-5" />
             </MotionButton> */}
               <MotionButton disabled={true} className="bg-foreground/18">
-                <PlayIcon weight={'fill'} className="size-7" />
+                <PlayIcon weight={"fill"} className="size-7" />
               </MotionButton>
               <MotionButton disabled={true}>
-                <SkipForwardIcon weight={'fill'} className="size-5" />
+                <SkipForwardIcon weight={"fill"} className="size-5" />
               </MotionButton>
             </div>
           </div>
         </motion.div>
       ) : (
         <motion.div
-          style={{ boxShadow: '0 -10px 10px -5px rgba(0, 0, 0, 0.06)' }}
+          style={{ boxShadow: "0 -10px 10px -5px rgba(0, 0, 0, 0.06)" }}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           className="fixed z-20 w-[96%] md:w-[70%] md:left-[15%] overflow-hidden rounded-[6.5px] left-[2%] h-15 lg:hidden bottom-[65px] font-montserrat"
@@ -106,9 +106,9 @@ const MiniPlayerMobile = () => {
             >
               <div className="rounded-[5px] overflow-hidden size-12 shadow-sm bg-linear-to-tr from-muted/20 via-muted to-muted/40 border-muted-foreground/20">
                 <Image
-                  src={cover || '/img/fallback/player_cover_fallback.png'}
+                  src={cover || "/img/fallback/player_cover_fallback.png"}
                   className="object-cover"
-                  alt={title || 'melodayz'}
+                  alt={title || "melodayz"}
                   loading="lazy"
                   width={1000}
                   height={1000}
@@ -145,7 +145,7 @@ const MiniPlayerMobile = () => {
                 variant="ghost"
                 className="tansition-none active:opacity-90 hover:bg-transparent! hover:text-inherit"
               >
-                <SkipForwardIcon weight={'fill'} className="size-6" />
+                <SkipForwardIcon weight={"fill"} className="size-6" />
               </Button>
             </div>
           </div>

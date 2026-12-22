@@ -1,4 +1,4 @@
-import PullToRefresh from 'react-simple-pull-to-refresh';
+import PullToRefresh from "react-simple-pull-to-refresh";
 
 export default function RefreshWrapper({
   children,

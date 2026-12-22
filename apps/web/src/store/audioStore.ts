@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import type { SongInterface } from '@/types/songs/song.interface';
+import { create } from "zustand";
+import type { SongInterface } from "@/types/songs/song.interface";
 
 interface AudioState {
   audioRef: HTMLAudioElement | null;
@@ -19,7 +19,7 @@ interface AudioState {
 export const useAudioStore = create<AudioState>((set, get) => ({
   audioRef: null,
   initAudio: () => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     if (!get().audioRef) set({ audioRef: new Audio() });
   },
   currentSong: null,
